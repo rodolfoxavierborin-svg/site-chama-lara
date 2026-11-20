@@ -1,573 +1,677 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-WZCXPSQG');</script>
-<!-- End Google Tag Manager -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="/assets/favicon.webp" type="image/webp">
-    <link rel="icon" href="/assets/favicon.webp" type="image/webp">
-    <title>Lara - Inteligência Artificial para Clínicas e Consultórios</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Trava rigorosa do eixo X para evitar o "samba" do layout no mobile */
-        html, body { max-width: 100vw; overflow-x: hidden; font-family: 'Outfit', sans-serif; }
-        
-        .glass-panel { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.5); }
-        .chat-bubble-client { background: rgba(30, 41, 59, 0.8); border-radius: 16px 16px 16px 4px; }
-        .chat-bubble-lara { background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.1)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 16px 16px 4px 16px; }
-        
-        /* Animações do Mockup */
-        @keyframes slideInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        .mensagem-animada { animation: slideInUp 0.4s ease-out forwards; }
-        .typing-dot { animation: typing 1.4s infinite ease-in-out both; }
-        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes typing { 0%, 80%, 100% { transform: scale(0); opacity: 0.5; } 40% { transform: scale(1); opacity: 1; } }
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /* SCROLL REVEAL */
-        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
-
-        .glow-column.active { animation: pulseGlow 2s ease-out forwards; }
-        @keyframes pulseGlow { 0% { box-shadow: inset 0 0 0 rgba(16, 185, 129, 0); } 50% { box-shadow: inset 0 0 30px rgba(16, 185, 129, 0.4); } 100% { box-shadow: inset 0 0 0 rgba(16, 185, 129, 0); } }
-
-        .shimmer-btn { position: relative; overflow: hidden; }
-        .shimmer-btn::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent); transform: skewX(-20deg); animation: shimmer 3s infinite; }
-        @keyframes shimmer { 0% { left: -100%; } 100% { left: 200%; } }
-        
-        .scale-reveal { opacity: 0; transform: scale(0.8); transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
-        .scale-reveal.active { opacity: 1; transform: scale(1); }
-    </style>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WZCXPSQG');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chama Lara — Recepcionista IA &amp; CRM no WhatsApp para Clínicas e Consultórios</title>
+  <meta name="description" content="Transforme conversas no WhatsApp Oficial em consultas confirmadas. A Chama Lara une Recepcionista IA com entendimento de áudio/imagem, CRM Kanban e Disjuntor Anti-Ban.">
+  <meta property="og:title" content="Chama Lara — Recepcionista IA &amp; CRM no WhatsApp para Clínicas">
+  <meta property="og:description" content="Atendimento 24h na API Oficial da Meta, qualificação de pacientes, agendamento com voucher e painel CRM completo até a venda fechada.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.webp" type="image/webp">
+  <link rel="alternate icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/lara-design.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Chama Lara",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Recepcionista virtual com Inteligência Artificial na API Oficial do WhatsApp e CRM Kanban para clínicas e consultórios.",
+    "offers": {
+      "@type": "Offer",
+      "price": "697.00",
+      "priceCurrency": "BRL"
+    }
+  }
+  </script>
 </head>
-<body class="bg-slate-950 text-slate-50 antialiased relative">
-    <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZCXPSQG"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<body data-page-variant="principal" data-chat-scenario="principal">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZCXPSQG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
-    <!-- Efeitos de Luz de Fundo (Glows) limitados ao tamanho da tela -->
-    <div class="absolute top-0 left-1/2 md:left-1/4 -translate-x-1/2 md:translate-x-0 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-emerald-600/20 rounded-full blur-[80px] md:blur-[120px] pointer-events-none z-0"></div>
-    <div class="hidden md:block absolute top-40 right-10 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+  <!-- 1. Header Executivo -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand-link" aria-label="Chama Lara">
+        <picture>
+          <source srcset="assets/logo-chamalara.webp" type="image/webp">
+          <img src="assets/logo-chamalara.png" alt="Chama Lara" class="brand-logo" width="160" height="40">
+        </picture>
+      </a>
+      <div class="header-actions">
+        <a href="https://app.chamalara.com.br/login" target="_blank" rel="noopener noreferrer" class="header-login-link" data-app-login data-cta-label="header_area_cliente">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Área do Cliente</span>
+        </a>
+        <button type="button" class="btn btn-copper btn-sm" data-open-lead-modal data-cta-label="header_falar_lara">
+          Falar com a Lara
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <!-- Navbar -->
-    <header class="container mx-auto px-5 md:px-4 pt-6 md:pt-5 pb-0 flex justify-center items-center relative z-10 reveal active">
-        <img src="assets/logo-chamalara.png" alt="Lara IA Logo" class="w-[160px] md:w-[220px] h-auto object-contain drop-shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-    </header>
-
-    <!-- Hero Section -->
-    <section class="container mx-auto px-5 md:px-0 pt-8 md:pt-0 pb-10 md:pb-0 grid md:grid-cols-2 gap-12 md:gap-0 items-center relative z-10">
-        <!-- Coluna da Esquerda: Alinhamento Central no Mobile -->
-        <div class="flex flex-col justify-center items-center md:items-start text-center md:text-left reveal active">
-            
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-700 bg-slate-800/50 text-slate-300 text-xs md:text-sm font-medium w-fit mb-6 md:mb-5 mx-auto md:mx-0">
-    <span class="text-emerald-400 text-base">🩺</span> Especialista em Clínicas e Consultórios
-</div>
-
-            <!-- Título focado na clínica -->
-            <h1 class="text-[2.75rem] leading-[1.1] md:text-[3.5rem] font-extrabold mb-5 text-white tracking-tight">
-                Zere as faltas e lote a <br class="hidden md:block"><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#25D366] to-emerald-400">agenda da sua clínica.</span>
-            </h1>
-            
-            <h2 class="text-xl md:text-[1.75rem] leading-snug font-bold mb-5 text-slate-200">
-                Transforme mensagens no WhatsApp em <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">consultas confirmadas.</span>
-            </h2>
-            
-            <p class="text-base md:text-xl text-slate-400 mb-8 leading-relaxed max-w-[540px] font-light">
-                Conheça a <strong>Lara</strong>: a recepcionista virtual com IA que agenda pacientes, tira dúvidas de convênios e faz lembretes automáticos 24 horas por dia.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row items-center gap-5 w-full md:w-auto">
-                <a href="https://wa.me/5511916636535?text=Ol%C3%A1%2C%20quero%20testar%20a%20Lara%20para%20a%20minha%20cl%C3%ADnica%21" target="_blank" rel="noopener noreferrer" class="group relative px-8 py-4 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-bold rounded-xl shadow-[0_0_30px_rgba(16,185,129,0.3)] transition-all duration-300 hover:-translate-y-1 flex items-center justify-center gap-3 text-lg w-full sm:w-auto shimmer-btn mx-auto md:mx-0">
-                    <div class="absolute inset-0 rounded-xl ring-2 ring-emerald-400/50 scale-100 opacity-0 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"></div>
-                    Ver a Lara Agendando
-                    <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                </a>
-                
-                <span class="text-slate-500 text-sm flex items-center justify-center gap-1.5 ml-0 md:ml-1 w-full md:w-auto">
-                    <svg class="w-5 h-5 text-emerald-500/70" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                    Integração simplificada
-                </span>
-            </div>
-        </div>
-        
-        <!-- Mockup do Chat -->
-        <div id="mockup-container" class="relative w-full max-w-[380px] mx-auto mt-2 md:mt-0 perspective-1000 reveal delay-200 active">
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-emerald-500/20 blur-[80px] rounded-full"></div>
-            
-            <div class="glass-panel rounded-[1.5rem] p-4 shadow-2xl relative z-10 transform md:rotate-y-[-5deg] md:rotate-x-[5deg] transition-transform duration-700 hover:rotate-0 flex flex-col h-[480px]">
-                
-                <div class="flex items-center gap-3 border-b border-slate-700/50 pb-3 mb-3 flex-shrink-0">
-                    <div class="relative">
-                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg">
-                            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                        </div>
-                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-slate-900 rounded-full"></span>
-                    </div>
-                    <div>
-                        <h3 class="text-white font-semibold text-sm">Lara - Recepção IA</h3>
-                        <p class="text-emerald-400 text-xs">online</p>
-                    </div>
-                </div>
-
-                <div id="chat-box" class="flex flex-col gap-3 text-sm overflow-y-auto flex-1 pb-2 scrollbar-hide relative">
-                    <div id="typing-indicator" class="hidden justify-start w-full transition-opacity duration-300">
-                        <div class="chat-bubble-lara p-3 text-emerald-50 shadow-md flex items-center gap-1.5 w-fit">
-                            <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full typing-dot"></div>
-                            <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full typing-dot"></div>
-                            <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full typing-dot"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="absolute -right-3 top-10 bg-slate-800 border border-slate-700 p-1.5 rounded-lg shadow-xl animate-bounce" style="animation-duration: 3s;">
-                <span class="text-xl">📅</span>
-            </div>
-            <div class="absolute -left-3 bottom-16 bg-slate-800 border border-slate-700 p-1.5 rounded-lg shadow-xl animate-bounce" style="animation-duration: 4s;">
-                <span class="text-xl">💙</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção Pain Points (Dores de Clínicas) -->
-    <section class="container mx-auto px-5 md:px-4 py-10 md:py-0 relative overflow-hidden mt-10 md:mt-20">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[100%] md:w-[800px] h-[500px] bg-rose-900/10 rounded-[100%] blur-[80px] md:blur-[120px] pointer-events-none"></div>
-
-        <div class="max-w-6xl mx-auto relative z-10">
-            <div class="text-center mb-16 md:mb-20 reveal">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 text-rose-400 text-xs font-bold tracking-wider uppercase mb-6">
-                    O gargalo do atendimento
-                </span>
-                <h2 class="text-3xl md:text-5xl font-black text-white mb-6 tracking-tight leading-tight">
-                    O preço invisível de uma <br class="hidden md:block">
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-red-500">recepção sobrecarregada.</span>
-                </h2>
-                <p class="text-slate-400 text-base md:text-xl max-w-2xl mx-auto leading-relaxed">
-                    Sua equipe humana deve focar em quem já está dentro da clínica. O atendimento inicial no WhatsApp precisa ser imediato.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative">
-                <div class="hidden md:block absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-rose-500/20 to-transparent -translate-y-1/2 z-0"></div>
-
-                <div class="reveal delay-100 group relative bg-slate-900/60 backdrop-blur-sm border border-slate-800 hover:border-rose-500/40 rounded-3xl p-6 md:p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(244,63,94,0.1)] z-10">
-                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-rose-900/40 border border-rose-500/30 flex items-center justify-center mb-6 md:mb-8 group-hover:scale-110 transition-transform duration-500 shadow-inner">
-                        <span class="text-2xl">🚫</span>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-4">O "Buraco" na Agenda</h3>
-                    <p class="text-slate-400 leading-relaxed text-sm md:text-base">
-                        Pacientes que marcam e não aparecem (no-show) custam milhares de reais. A Lara envia mensagens de confirmação automáticas e gerencia reagendamentos.
-                    </p>
-                </div>
-
-                <div class="reveal delay-200 group relative bg-slate-900/60 backdrop-blur-sm border border-slate-800 hover:border-rose-500/40 rounded-3xl p-6 md:p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(244,63,94,0.1)] z-10">
-                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-rose-900/40 border border-rose-500/30 flex items-center justify-center mb-6 md:mb-8 group-hover:scale-110 transition-transform duration-500 shadow-inner">
-                        <span class="text-2xl">🤯</span>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-4">A Secretária Polvo</h3>
-                    <p class="text-slate-400 leading-relaxed text-sm md:text-base">
-                        Sua equipe não dá conta de atender o telefone físico, receber pacientes com sorriso e responder o WhatsApp ao mesmo tempo. A Lara desafoga a recepção.
-                    </p>
-                </div>
-
-                <div class="reveal delay-300 group relative bg-slate-900/60 backdrop-blur-sm border border-slate-800 hover:border-rose-500/40 rounded-3xl p-6 md:p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(244,63,94,0.1)] z-10">
-                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-rose-900/40 border border-rose-500/30 flex items-center justify-center mb-6 md:mb-8 group-hover:scale-110 transition-transform duration-500 shadow-inner">
-                        <span class="text-2xl">🌙</span>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-bold text-white mb-4">Pacientes Fora de Hora</h3>
-                    <p class="text-slate-400 leading-relaxed text-sm md:text-base">
-                        Muitos pacientes sentem dores ou decidem marcar consultas à noite. A Lara está acordada para fechar agendamentos de madrugada, finais de semana e feriados.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção de Comparação -->
-    <section class="container mx-auto px-5 md:px-4 py-20 text-center">
-        <div class="reveal">
-            <h2 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4 text-white tracking-tight">
-                Por que a Lara não é um <br>simples "Aperte 1 para agendar"?
-            </h2>
-            <span class="inline-block bg-emerald-900/40 text-emerald-300 text-sm font-semibold px-4 py-1 rounded-full mb-12 border border-emerald-700/50">
-                A revolução no atendimento ao paciente
-            </span>
+  <!-- 2. Hero Executivo -->
+  <section id="topo" class="hero-section forest-gradient-bg">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="reveal active">
+        <div class="eyebrow-pill">
+          <span class="status-dot"></span>
+          <span>API Oficial Meta · Clínicas e Consultórios</span>
         </div>
 
-        <!-- VERSÃO DESKTOP -->
-        <div class="hidden md:block overflow-x-auto reveal delay-200">
-            <div class="min-w-full inline-block align-middle">
-                <div class="shadow-xl rounded-2xl overflow-hidden border border-slate-700/50">
-                    <table class="min-w-full divide-y divide-slate-700/50 rounded-2xl">
-                        <thead class="bg-slate-800/60">
-                            <tr>
-                                <th scope="col" class="px-6 py-4 text-left text-sm font-medium text-white uppercase tracking-wider rounded-tl-2xl">Funcionalidade</th>
-                                <th scope="col" class="px-6 py-4 text-center text-sm font-medium text-slate-400 uppercase tracking-wider bg-slate-900/40">Robôs Comuns (Chatbots)</th>
-                                <th scope="col" class="glow-column px-6 py-4 text-center text-sm font-medium text-white uppercase tracking-wider bg-emerald-900/20 border-l border-emerald-700/50 rounded-tr-2xl transition-all duration-500">Lara (IA para Clínicas)</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-slate-900 divide-y divide-slate-700/50">
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium text-white">Compreensão</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-slate-400 bg-slate-900/40">Exigem que o paciente digite números</td>
-                                <td class="glow-column px-6 py-4 whitespace-nowrap text-center text-sm font-semibold text-white bg-emerald-900/20 border-l border-emerald-700/50">Entende dúvidas de procedimentos, sintomas e convênios</td>
-                            </tr>
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium text-white">Áudio</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-slate-400 bg-slate-900/40">Ignoram áudios de pacientes</td>
-                                <td class="glow-column px-6 py-4 whitespace-nowrap text-center text-sm font-semibold text-white bg-emerald-900/20 border-l border-emerald-700/50">Ouve o áudio do paciente, entende e responde com empatia</td>
-                            </tr>
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium text-white">Lembretes Automáticos</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-slate-400 bg-slate-900/40">Não fazem, dependem de disparo manual</td>
-                                <td class="glow-column px-6 py-4 whitespace-nowrap text-center text-sm font-semibold text-white bg-emerald-900/20 border-l border-emerald-700/50">Manda mensagem confirmando a presença 24h antes</td>
-                            </tr>
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-left text-sm font-medium text-white rounded-bl-2xl">Objetivo Final</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-slate-400 bg-slate-900/40">Apenas entregar cardápios de opções</td>
-                                <td class="glow-column px-6 py-4 whitespace-nowrap text-center text-sm font-semibold text-white bg-emerald-900/20 border-l border-emerald-700/50 rounded-br-2xl">Agendar a consulta e garantir o comparecimento!</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+        <h1 class="hero-title">
+          Reduza as faltas e lote a <span class="copper-gradient-text">agenda da sua clínica.</span>
+        </h1>
 
-        <!-- VERSÃO MOBILE -->
-        <div class="md:hidden flex flex-col gap-6 text-left reveal delay-200">
-            <!-- Card 1 -->
-            <div class="bg-slate-900/50 border border-slate-700/50 rounded-2xl overflow-hidden shadow-lg">
-                <div class="bg-slate-800/80 px-4 py-3 border-b border-slate-700/50">
-                    <h3 class="font-bold text-white text-lg">🧠 Compreensão</h3>
-                </div>
-                <div class="p-4 flex flex-col gap-3">
-                    <div class="flex items-start gap-2">
-                        <span class="text-rose-500 text-lg mt-0.5">✖</span>
-                        <p class="text-slate-400 text-sm"><strong class="text-slate-300">Robôs Comuns:</strong> Exigem que o paciente digite números (1, 2, 3).</p>
-                    </div>
-                    <div class="flex items-start gap-2 bg-emerald-900/20 p-3 rounded-lg border border-emerald-700/30">
-                        <span class="text-emerald-400 text-lg mt-0.5">✔</span>
-                        <p class="text-emerald-50 text-sm"><strong class="text-emerald-400">Lara IA:</strong> Entende dúvidas de procedimentos, sintomas e convênios naturalmente.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="bg-slate-900/50 border border-slate-700/50 rounded-2xl overflow-hidden shadow-lg">
-                <div class="bg-slate-800/80 px-4 py-3 border-b border-slate-700/50">
-                    <h3 class="font-bold text-white text-lg">🎤 Áudio</h3>
-                </div>
-                <div class="p-4 flex flex-col gap-3">
-                    <div class="flex items-start gap-2">
-                        <span class="text-rose-500 text-lg mt-0.5">✖</span>
-                        <p class="text-slate-400 text-sm"><strong class="text-slate-300">Robôs Comuns:</strong> Ignoram áudios do paciente e travam.</p>
-                    </div>
-                    <div class="flex items-start gap-2 bg-emerald-900/20 p-3 rounded-lg border border-emerald-700/30">
-                        <span class="text-emerald-400 text-lg mt-0.5">✔</span>
-                        <p class="text-emerald-50 text-sm"><strong class="text-emerald-400">Lara IA:</strong> Ouve o áudio do idoso ou da mãe ocupada e agenda com empatia.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="bg-slate-900/50 border border-slate-700/50 rounded-2xl overflow-hidden shadow-lg">
-                <div class="bg-slate-800/80 px-4 py-3 border-b border-slate-700/50">
-                    <h3 class="font-bold text-white text-lg">🎯 Objetivo Final</h3>
-                </div>
-                <div class="p-4 flex flex-col gap-3">
-                    <div class="flex items-start gap-2">
-                        <span class="text-rose-500 text-lg mt-0.5">✖</span>
-                        <p class="text-slate-400 text-sm"><strong class="text-slate-300">Robôs Comuns:</strong> Apenas distribuir menus irritantes.</p>
-                    </div>
-                    <div class="flex items-start gap-2 bg-emerald-900/20 p-3 rounded-lg border border-emerald-700/30">
-                        <span class="text-emerald-400 text-lg mt-0.5">✔</span>
-                        <p class="text-emerald-50 text-sm"><strong class="text-emerald-400">Lara IA:</strong> Marcar a consulta, mandar lembretes e garantir o comparecimento.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Passos -->
-    <section class="container mx-auto px-5 md:px-4 py-10 text-center">
-        <div class="reveal">
-            <h2 class="text-3xl md:text-5xl font-extrabold leading-tight mb-2 text-white tracking-tight">
-                Sua clínica no piloto automático em <span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">3 passos simples.</span>
-            </h2>
-            <p class="text-base md:text-lg text-slate-400 mb-12">
-                Do zero a uma agenda lotada em tempo recorde.
-            </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6 md:gap-8 mb-12">
-            <!-- Passo 1 -->
-            <div class="reveal delay-100 p-6 md:p-8 bg-slate-900/40 rounded-2xl border border-slate-800/50 hover:border-emerald-500/30 transition-all duration-300 relative overflow-hidden">
-                <div class="absolute -top-4 -right-4 w-20 h-20 bg-emerald-500/20 rounded-full blur-xl"></div>
-                <div class="relative z-10 text-left md:text-center">
-                    <div class="mb-4 md:mb-6 text-4xl md:text-5xl font-extrabold text-emerald-400 drop-shadow-[0_0_10px_rgba(16,185,129,0.5)]">1</div>
-                    <h3 class="text-xl md:text-2xl font-semibold mb-3 md:mb-4 text-white">Passo 1: Conexão</h3>
-                    <p class="text-slate-300 text-sm md:text-base">Integramos a Lara ao WhatsApp oficial da sua clínica de forma rápida e segura.</p>
-                </div>
-            </div>
-
-            <!-- Passo 2 -->
-            <div class="reveal delay-200 p-6 md:p-8 bg-slate-900/40 rounded-2xl border border-slate-800/50 hover:border-emerald-500/30 transition-all duration-300 relative overflow-hidden">
-                <div class="absolute -top-4 -right-4 w-20 h-20 bg-emerald-500/20 rounded-full blur-xl"></div>
-                <div class="relative z-10 text-left md:text-center">
-                    <div class="mb-4 md:mb-6 text-4xl md:text-5xl font-extrabold text-emerald-400 drop-shadow-[0_0_10px_rgba(16,185,129,0.5)]">2</div>
-                    <h3 class="text-xl md:text-2xl font-semibold mb-3 md:mb-4 text-white">Passo 2: Treinamento VIP</h3>
-                    <p class="text-slate-300 text-sm md:text-base">Nossa equipe alimenta a IA com as informações dos seus especialistas, convênios aceitos e preparos de exames.</p>
-                </div>
-            </div>
-
-            <!-- Passo 3 -->
-            <div class="reveal delay-300 p-6 md:p-8 bg-slate-900/40 rounded-2xl border border-slate-800/50 hover:border-emerald-500/30 transition-all duration-300 relative overflow-hidden">
-                <div class="absolute -top-4 -right-4 w-20 h-20 bg-emerald-500/20 rounded-full blur-xl"></div>
-                <div class="relative z-10 text-left md:text-center">
-                    <div class="mb-4 md:mb-6 text-4xl md:text-5xl font-extrabold text-emerald-400 drop-shadow-[0_0_10px_rgba(16,185,129,0.5)]">3</div>
-                    <h3 class="text-xl md:text-2xl font-semibold mb-3 md:mb-4 text-white">Passo 3: Agenda Cheia</h3>
-                    <p class="text-slate-300 text-sm md:text-base">A Lara começa a atender pacientes, realizar a triagem e confirmar presenças 24 horas por dia.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Empilhamento de Valor -->
-    <section class="container mx-auto px-5 md:px-4 py-20 bg-slate-950">
-        <h2 class="text-3xl md:text-5xl font-extrabold text-center mb-10 md:mb-12 text-white leading-tight reveal">
-            Tudo o que a sua Clínica recebe hoje.
+        <h2 class="hero-subtitle">
+          Transforme mensagens no WhatsApp em consultas confirmadas, 24 horas por dia.
         </h2>
-        
-        <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
-            <div class="reveal delay-100 bg-slate-900/60 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-slate-800 shadow-xl">
-            
-                <ul class="space-y-4">
-                    <li class="flex items-start text-slate-300 reveal delay-100 text-sm md:text-base">
-                        <svg class="h-6 w-6 text-emerald-400 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                        <div><strong class="text-white">IA Lara com Motor de Áudio e Memória</strong> <span class="line-through text-red-400 text-xs md:text-sm ml-1 md:ml-2 block md:inline">(Valor Real: R$ 2.500/mês)</span></div>
-                    </li>
-                    <li class="flex items-start text-slate-300 reveal delay-200 text-sm md:text-base">
-                        <svg class="h-6 w-6 text-emerald-400 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                        <div><strong class="text-white">Setup VIP e Treinamento Médico</strong> <span class="line-through text-red-400 text-xs md:text-sm ml-1 md:ml-2 block md:inline">(Valor Real: R$ 1.500)</span></div>
-                    </li>
-                    <li class="flex items-start text-slate-300 reveal delay-300 text-sm md:text-base">
-                        <svg class="h-6 w-6 text-emerald-400 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                        <div><strong class="text-white">Automação de Lembrete de Consulta</strong> <span class="line-through text-red-400 text-xs md:text-sm ml-1 md:ml-2 block md:inline">(Valor Real: R$ 997)</span></div>
-                    </li>
-                    <li class="flex items-start text-slate-300 reveal delay-400 text-sm md:text-base">
-                        <svg class="h-6 w-6 text-emerald-400 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                        <div><strong class="text-white">Integração e Suporte Técnico</strong> <span class="line-through text-red-400 text-xs md:text-sm ml-1 md:ml-2 block md:inline">(Valor Real: R$ 500/mês)</span></div>
-                    </li>
-                </ul>
-            </div>
-            
-            <div class="reveal delay-300 relative p-6 md:p-8 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-md shadow-xl overflow-hidden text-center">
-                <div class="absolute inset-0 border-2 border-transparent pointer-events-none rounded-2xl" style="background: linear-gradient(to right, #065F46, #0D9488) border-box; -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude;"></div>
-                <div class="relative z-10">
-                    <div class="bg-red-900/20 text-red-300 px-3 py-2 rounded-lg mb-6 inline-block transition-opacity text-sm md:text-base">
-                        Em vez de gastar <span class="line-through">R$ 5.497</span> para estruturar sozinho...
-                    </div>
-                    <p class="text-slate-300 text-base md:text-lg mb-2">Taxa de Setup: <strong class="text-emerald-400 text-2xl md:text-3xl font-bold">R$ 1.500</strong></p>
-                    <p class="text-slate-300 text-base md:text-lg mb-6">+ Mensalidade: <strong class="text-emerald-400 text-2xl md:text-3xl font-bold">R$ 397</strong></p>
-                    
-                    <a href="https://www.asaas.com/c/b5oyemozkkp5tser" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold px-6 py-4 rounded-xl shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:scale-105 transition-all duration-300 text-lg md:text-xl shimmer-btn">
-                        <span class="relative z-10">👉 Garantir Vaga para minha Clínica</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Garantia -->
-    <section class="container mx-auto px-5 md:px-4 py-16 flex justify-center items-center">
-        <div class="max-w-3xl w-full p-6 md:p-10 border-t-emerald-400/40 border-x-emerald-500/20 border-b-emerald-500/10 bg-gradient-to-b from-slate-800/80 to-slate-900/90 backdrop-blur-xl rounded-2xl shadow-2xl text-center relative overflow-hidden reveal">
-            <div class="relative mx-auto w-20 h-20 md:w-24 md:h-24 mb-6 md:mb-8 flex items-center justify-center scale-reveal">
-                <div class="absolute inset-0 bg-emerald-500/20 rounded-full blur-2xl"></div>
-                <svg class="h-12 w-12 md:h-16 md:w-16 text-emerald-400 relative z-10" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 00-1.032 0 11.209 11.209 0 01-7.877 3.08.75.75 0 00-.722.515A12.74 12.74 0 002.25 12c0 5.385 3.34 10.0 8.064 11.867a.75.75 0 00.555 0C15.596 22.0 18.936 17.385 18.936 12c0-2.09-.502-4.065-1.383-5.815a.75.75 0 00-.722-.515 11.209 11.209 0 01-7.877-3.08zm2.254 8.764a.75.75 0 00-1.061-1.06l-4.243 4.243-1.414-1.415a.75.75 0 10-1.06 1.061l1.944 1.944a.75.75 0 001.06 0l4.774-4.773z" clip-rule="evenodd" /></svg>
+        <p class="hero-description">
+          Conheça a <strong>Chama Lara</strong>: a recepcionista com Inteligência Artificial na API Oficial da Meta que atende pacientes por texto e áudio, tira dúvidas de convênios, agenda por unidade com Voucher VIP e organiza todo o funil no CRM.
+        </p>
+
+        <div class="hero-cta-group">
+          <button type="button" class="btn btn-copper btn-lg" data-open-lead-modal data-cta-label="hero_ver_lara">
+            <span>Ver a Lara Funcionando</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <a href="#investimento" class="btn btn-outline-light btn-lg">
+            Ver Planos e Setup
+          </a>
+        </div>
+
+        <div class="hero-trust-row">
+          <span class="hero-trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E5B594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            API Oficial Meta (Anti-Ban)
+          </span>
+          <span class="hero-trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E5B594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Setup Assistido 1-a-1
+          </span>
+          <span class="hero-trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E5B594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+            Painel CRM com Venda Fechada
+          </span>
+        </div>
+      </div>
+
+      <!-- Mockup Executivo WhatsApp -->
+      <div id="mockup-container" class="mockup-wrapper reveal active">
+        <div class="mockup-card">
+          <div class="mockup-header">
+            <div class="mockup-avatar-wrap">
+              <div class="mockup-avatar">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.4.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.729-1.446L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.849.002-2.634-1.023-5.11-2.884-6.971C16.583 1.971 14.11.943 11.479.945c-5.439 0-9.865 4.413-9.867 9.85-.001 1.734.453 3.424 1.316 4.922L1.85 21.192l5.797-1.518z"/></svg>
+              </div>
+              <div>
+                <p class="mockup-name">
+                  <span>Lara — Recepção IA</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2 9.19 4.63 5.5 4.1 4.97 7.79 2.34 10.6 4.05 14 2.34 17.4 4.97 20.21 5.5 23.9 9.19 23.37 12 26 14.81 23.37 18.5 23.9 19.03 20.21 21.66 17.4 19.95 14 21.66 10.6 19.03 7.79 18.5 4.1 14.81 4.63 12 2Z" transform="scale(0.85) translate(2 0)"/><path d="m9 12 2 2 4-4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </p>
+                <p class="mockup-status"><span>online</span></p>
+              </div>
             </div>
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase mb-6 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-                GARANTIA INCONDICIONAL DE 7 DIAS
+            <div class="mockup-wa-icons" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+          </div>
+
+          <div id="chat-box" class="chat-box">
+            <div id="typing-indicator" class="typing-box">
+              <div class="typing-dots">
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mockup-footer-bar">
+            <span class="breaker-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              Disjuntor Anti-Ban: Ativo
             </span>
-            <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-4 md:mb-6 tracking-tight">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Risco Zero</span> para a sua Clínica.
-            </h2>
-            <p class="text-slate-300 text-base md:text-xl leading-relaxed">
-                Se a Lara não responder de forma inteligente aos pacientes nos primeiros 7 dias, <strong class="text-white font-semibold">devolvemos 100% do seu setup</strong> e cancelamos a licença.
-            </p>
+            <span class="font-mono" style="color: #047857; font-weight: 600;">Qualidade Verde</span>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- FAQ -->
-    <section class="container mx-auto px-5 md:px-4 py-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 reveal">Dúvidas Frequentes</h2>
-        <div class="max-w-3xl mx-auto text-sm md:text-base">
-            <details class="mb-4 p-5 rounded-lg border border-slate-700/50 bg-slate-800/20 shadow-lg reveal delay-100">
-                <summary class="font-semibold cursor-pointer text-white">A Lara vai parecer um robô engessado pro meu paciente?</summary>
-                <p class="mt-4 text-slate-300">Não. A Lara usa inteligência artificial avançada. Ela conversa de forma humana, tira dúvidas com empatia e entende até mesmo áudios, guiando o paciente até o agendamento.</p>
-            </details>
-            <details class="mb-4 p-5 rounded-lg border border-slate-700/50 bg-slate-800/20 shadow-lg reveal delay-200">
-                <summary class="font-semibold cursor-pointer text-white">E se o paciente tiver um caso grave ou urgente?</summary>
-                <p class="mt-4 text-slate-300">Ela é instruída a reconhecer palavras de urgência ou emergência médica, informando o paciente para buscar um pronto-socorro ou chamando imediatamente a equipe humana.</p>
-            </details>
-            <details class="p-5 rounded-lg border border-slate-700/50 bg-slate-800/20 shadow-lg reveal delay-300">
-                <summary class="font-semibold cursor-pointer text-white">A Lara entende a complexidade dos meus procedimentos?</summary>
-                <p class="mt-4 text-slate-300">Sim! No setup, alimentamos a IA com a lista dos seus especialistas, os convênios que vocês aceitam, valores de consultas particulares e exigências de preparo para exames específicos.</p>
-            </details>
-        </div>
-    </section>
+  <!-- 3. O Gargalo da Recepção -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker kicker-rose">O gargalo do atendimento</span>
+        <h2 class="section-title">O custo invisível de uma recepção sobrecarregada.</h2>
+        <p class="section-lead">Sua equipe presencial precisa focar em quem já entrou na clínica. O atendimento inicial no WhatsApp precisa ser imediato, humano e organizado.</p>
+      </div>
 
-    <!-- CTA Final -->
-    <section class="container mx-auto px-5 md:px-4 py-16" id="final-cta">
-        <div class="max-w-5xl mx-auto bg-gradient-to-br from-slate-900 to-slate-950 border border-emerald-500/20 rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-16 shadow-[0_0_100px_rgba(16,185,129,0.07)] relative overflow-hidden flex flex-col items-center text-center reveal">
-            
-            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[200px] md:h-[300px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-600/20 via-slate-900/0 to-transparent pointer-events-none"></div>
+      <div class="grid-3">
+        <article class="card-surface reveal">
+          <div class="icon-box icon-box-rose">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m10 14 4 4"/><path d="m14 14-4 4"/></svg>
+          </div>
+          <h3 class="card-title">Faltas e Buracos na Agenda</h3>
+          <p class="card-text">Pacientes que marcam e não aparecem geram horário ocioso caro. A Lara registra agendamentos com Voucher VIP, organiza confirmações e sinaliza faltas no CRM para repescagem rápida pela equipe.</p>
+        </article>
 
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-slate-700 mb-6 md:mb-8 relative z-10 shadow-lg">
-                <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping absolute"></span>
-                <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500 relative ml-0.5"></span>
-                <span class="text-slate-300 text-[10px] md:text-xs font-bold tracking-widest uppercase ml-2">Recepção IA Operante</span>
+        <article class="card-surface reveal">
+          <div class="icon-box icon-box-copper">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="card-title">Recepção Sobrecarregada</h3>
+          <p class="card-text">A mesma recepcionista não consegue acolher no balcão, atender telefone e responder dezenas de WhatsApps sem deixar leads esfriarem. A Lara absorve a triagem inicial em segundos.</p>
+        </article>
+
+        <article class="card-surface reveal">
+          <div class="icon-box icon-box-forest">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </div>
+          <h3 class="card-title">Pacientes Perdidos Fora do Horário</h3>
+          <p class="card-text">Muitos pacientes pesquisam clínicas à noite ou no fim de semana. Quem demora para responder perde a consulta para o concorrente. A Lara atende, qualifica e agenda 24h.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. NOVA Seção: Por Dentro da Plataforma Chama Lara -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker kicker-copper">Plataforma Completa Inclusa</span>
+        <h2 class="section-title">Por dentro do painel executivo da Chama Lara.</h2>
+        <p class="section-lead">Você não contrata apenas um robô solto no WhatsApp. Sua clínica recebe um painel multi-unidades real para acompanhar cada atendimento até a venda fechada.</p>
+      </div>
+
+      <div class="app-showcase-frame reveal">
+        <aside class="app-mini-sidebar">
+          <div>
+            <div style="font-weight: 800; font-size: 0.85rem; letter-spacing: 0.14em;" class="copper-gradient-text">CHAMA LARA</div>
+            <div style="font-size: 0.7rem; color: rgba(245, 213, 188, 0.72); margin-top: 2px;">IA Recepcionista &amp; CRM</div>
+            <div class="app-mini-nav">
+              <div class="app-mini-nav-item is-active">Painel Principal &amp; Funil</div>
+              <div class="app-mini-nav-item">Conversas &amp; Ajustes da IA</div>
+              <div class="app-mini-nav-item">Unidades &amp; Regras</div>
+              <div class="app-mini-nav-item">Suporte &amp; Chamados</div>
+            </div>
+          </div>
+
+          <div class="app-breaker-box">
+            <div style="font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--copper-200);">Disjuntor Anti-Spam</div>
+            <div style="margin-top: 4px; font-weight: 600;">Ativo · Qualidade <span style="color: #34D399;">Verde</span></div>
+            <div style="margin-top: 4px; font-size: 0.68rem; color: rgba(209, 250, 229, 0.68);">Operação isolada na API Oficial da Meta.</div>
+          </div>
+        </aside>
+
+        <div class="app-mini-main">
+          <div class="app-exec-banner">
+            <div>
+              <div style="font-size: 1rem; font-weight: 700;">Clínica Exemplo Multi-Unidades</div>
+              <div style="font-size: 0.72rem; color: rgba(209, 250, 229, 0.78); margin-top: 2px;">Conta Meta Oficial · Dados sincronizados em tempo real · Ciclo até Venda Fechada</div>
+            </div>
+            <span class="mockup-api-tag">OpenAI BYOK Ativa</span>
+          </div>
+
+          <div class="app-kpi-grid">
+            <div class="app-kpi-card">
+              <div class="app-kpi-label">Faturamento Fechado (Exemplo)</div>
+              <div class="app-kpi-value font-mono">R$ 24.800</div>
+              <div class="app-kpi-sub">12 fechamentos rastreados no funil</div>
+            </div>
+            <div class="app-kpi-card">
+              <div class="app-kpi-label">Agendamentos &amp; Vouchers VIP</div>
+              <div class="app-kpi-value font-mono">48</div>
+              <div class="app-kpi-sub">Qualificados pela Lara 24h por dia</div>
+            </div>
+            <div class="app-kpi-card">
+              <div class="app-kpi-label">Disjuntor Anti-Ban Meta</div>
+              <div class="app-kpi-value" style="color: var(--emerald-700);">Ativo</div>
+              <div class="app-kpi-sub">Qualidade da conta: Verde</div>
+            </div>
+          </div>
+
+          <div class="app-kanban-preview">
+            <div class="kanban-col">
+              <div class="kanban-col-head">
+                <span>Em Qualificação (IA)</span>
+                <span class="font-mono" style="color: var(--copper-600);">14</span>
+              </div>
+              <div class="kanban-lead-card">
+                <strong>Mariana Silva</strong>
+                <span>Avaliação · Convênio SulAmérica · Unidade Jardins</span>
+              </div>
             </div>
 
-            <h2 class="text-3xl md:text-6xl font-black text-white mb-6 tracking-tight leading-tight relative z-10">
-                O fim da espera na recepção.<br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Contrate a Lara.</span>
-            </h2>
-
-            <p class="text-slate-400 text-base md:text-xl max-w-2xl mx-auto mb-8 md:mb-10 leading-relaxed relative z-10">
-                Seus pacientes exigem respostas imediatas. Toque no botão abaixo, converse com a Lara ao vivo no nosso WhatsApp e garanta sua licença hoje.
-            </p>
-
-            <div class="relative z-10 mt-2 md:mt-4 group w-full md:w-auto">
-                <div class="absolute -inset-2 bg-[#25D366] rounded-3xl blur-xl opacity-30 group-hover:opacity-60 transition duration-500 animate-pulse"></div>
-                <a href="https://wa.me/5511916636535?text=Ol%C3%A1%2C%20quero%20testar%20a%20Lara%20para%20a%20minha%20cl%C3%ADnica%21" target="_blank" rel="noopener noreferrer" class="relative flex items-center justify-center gap-3 md:gap-4 px-6 md:px-10 py-5 md:py-6 bg-[#25D366] hover:bg-[#1fae54] text-white font-extrabold text-lg md:text-2xl rounded-2xl shadow-2xl transition-all duration-300 transform group-hover:-translate-y-1 w-full">
-                    <svg class="w-6 h-6 md:w-10 md:h-10 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.4.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.729-1.446L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.849.002-2.634-1.023-5.11-2.884-6.971C16.583 1.971 14.11 .943 11.479.945c-5.439 0-9.865 4.413-9.867 9.85-.001 1.734.453 3.424 1.316 4.922L1.85 21.192l5.797-1.518z"/></svg>
-                    CHAMAR A LARA AGORA
-                </a>
+            <div class="kanban-col is-booked">
+              <div class="kanban-col-head">
+                <span>Agendado c/ Voucher</span>
+                <span class="font-mono" style="color: var(--emerald-700);">22</span>
+              </div>
+              <div class="kanban-lead-card">
+                <strong>Carlos Eduardo</strong>
+                <span class="font-mono">Voucher CLINIC-JAR-4821</span>
+              </div>
             </div>
 
-            <div class="flex flex-col md:flex-row justify-center gap-4 md:gap-12 mt-10 md:mt-14 text-slate-500 text-xs md:text-sm font-semibold uppercase tracking-wider relative z-10">
-                <span class="flex items-center justify-center gap-2"><svg class="w-5 h-5 text-emerald-500/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg> Pagamento Seguro</span>
-                <span class="flex items-center justify-center gap-2"><svg class="w-5 h-5 text-emerald-500/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> Treinamento Médico Customizado</span>
-                <span class="flex items-center justify-center gap-2"><svg class="w-5 h-5 text-emerald-500/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.47-1.676 3.122A12.022 12.022 0 0112 21.75c-2.51 0-4.847-.655-6.824-1.758A12.022 12.022 0 013 12c0-1.268.63-2.47 1.676-3.122A12.022 12.022 0 0112 2.25c2.51 0 4.847.655 6.824 1.758A12.022 12.022 0 0121 12z"/></svg> 7 Dias de Garantia</span>
+            <div class="kanban-col is-won">
+              <div class="kanban-col-head">
+                <span>Venda Fechada R$</span>
+                <span class="font-mono" style="color: var(--forest-800);">12</span>
+              </div>
+              <div class="kanban-lead-card">
+                <strong>Fernanda Costa</strong>
+                <span style="color: var(--forest-800); font-weight: 700;" class="font-mono">R$ 2.400 · Confirmado</span>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <!-- Rodapé -->
-    <footer class="border-t border-slate-800/50 bg-slate-950/80 py-8 mt-10">
-        <div class="container mx-auto px-5 md:px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-xs md:text-sm text-slate-500 text-center md:text-left">
-            <div><p>&copy; 2026 Chama Lara. Todos os direitos reservados.</p></div>
-            <div class="flex gap-6">
-                <a href="#" class="hover:text-slate-300 transition-colors">Termos de Uso</a>
-                <a href="#" class="hover:text-slate-300 transition-colors">Políticas de Privacidade</a>
-            </div>
+      <div class="grid-3 showcase-pillars">
+        <article class="card-surface reveal">
+          <div class="icon-box icon-box-forest">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="12" rx="1"/></svg>
+          </div>
+          <h3 class="card-title">Funil Kanban com ROI Real</h3>
+          <p class="card-text">Acompanhe cada paciente da triagem ao comparecimento e feche vendas em reais dentro do painel, medindo o retorno real gerado pela IA.</p>
+        </article>
+
+        <article class="card-surface reveal">
+          <div class="icon-box icon-box-copper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 class="card-title">Disjuntor Anti-Ban Meta Oficial</h3>
+          <p class="card-text">Operação 100% na API Oficial da Meta sem "gambiarras" de celular conectado. O disjuntor monitora a saúde do número para proteger sua operação.</p>
+        </article>
+
+        <article class="card-surface reveal">
+          <div class="icon-box icon-box-forest">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h3 class="card-title">Inbox &amp; Ajuste da IA em 1 Clique</h3>
+          <p class="card-text">Precisa alterar uma regra de convênio ou assumir uma conversa complexa? Você pausa a IA para aquele paciente ou corrige o comportamento direto pelo painel.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Comparativo Executivo -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker kicker-forest">Comparativo Técnico</span>
+        <h2 class="section-title">Por que a Chama Lara não é um simples "Aperte 1 para agendar".</h2>
+        <p class="section-lead">Chatbots de menu numérico frustram pacientes e não resolvem dúvidas reais de saúde. Veja a diferença prática.</p>
+      </div>
+
+      <div class="compare-desktop reveal">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Critério</th>
+              <th>Robôs Comuns (Menu Numérico)</th>
+              <th class="col-lara">Chama Lara (Recepcionista IA + CRM)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Compreensão de Contexto</strong></td>
+              <td>Exigem que o paciente digite 1, 2 ou 3 e travam fora do script.</td>
+              <td class="col-lara">Entende dúvidas sobre procedimentos, preparos, unidades e convênios em conversa natural.</td>
+            </tr>
+            <tr>
+              <td><strong>Áudios e Imagens</strong></td>
+              <td>Ignoram mensagens de voz ou fotos enviadas pelo paciente.</td>
+              <td class="col-lara">Transcreve áudios, interpreta imagens e responde com clareza e empatia.</td>
+            </tr>
+            <tr>
+              <td><strong>Segurança do Número</strong></td>
+              <td>Muitos operam por conexão informal sujeita a quedas e bloqueios.</td>
+              <td class="col-lara">API Oficial da Meta com Disjuntor Anti-Ban e respeito a opt-out.</td>
+            </tr>
+            <tr>
+              <td><strong>Gestão Pós-Atendimento</strong></td>
+              <td>Deixam a conversa perdida no celular sem histórico de receita.</td>
+              <td class="col-lara">Entrega painel Kanban por unidade, Voucher VIP, Inbox e registro de venda fechada.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="compare-mobile reveal">
+        <div class="compare-mobile-card">
+          <div class="compare-mobile-head">Compreensão de Contexto</div>
+          <div class="compare-mobile-body">
+            <div class="compare-bad"><span>✕</span><span>Robôs Comuns: Exigem menu numérico (1, 2, 3) e travam.</span></div>
+            <div class="compare-good"><span>✓</span><span>Chama Lara: Entende procedimentos, convênios e unidades naturalmente.</span></div>
+          </div>
         </div>
-    </footer>
+        <div class="compare-mobile-card">
+          <div class="compare-mobile-head">Áudios e Imagens</div>
+          <div class="compare-mobile-body">
+            <div class="compare-bad"><span>✕</span><span>Robôs Comuns: Ignoram áudios de pacientes ocupados ou idosos.</span></div>
+            <div class="compare-good"><span>✓</span><span>Chama Lara: Ouve e entende áudios com precisão, respondendo com empatia.</span></div>
+          </div>
+        </div>
+        <div class="compare-mobile-card">
+          <div class="compare-mobile-head">API Oficial &amp; CRM</div>
+          <div class="compare-mobile-body">
+            <div class="compare-bad"><span>✕</span><span>Robôs Comuns: Sem controle de funil nem proteção oficial.</span></div>
+            <div class="compare-good"><span>✓</span><span>Chama Lara: API Oficial Meta, Disjuntor Anti-Ban e Kanban até Venda Fechada.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- SCRIPT CHAT MOCKUP -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            
-            // 1. SCROLL ANIMATION BÁSICO
-            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target); 
-                    }
-                });
-            }, observerOptions);
+  <!-- 6. Implantação Assistida em 3 Passos -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker kicker-copper">Implantação Done-With-You</span>
+        <h2 class="section-title">Sua clínica operando no WhatsApp Oficial em 3 passos assistidos.</h2>
+        <p class="section-lead">Você não precisa perder tempo configurando tokens técnicos sozinho. Nossa equipe conduz a implantação junto com você.</p>
+      </div>
 
-            document.querySelectorAll('.reveal, .scale-reveal, .glow-column').forEach(el => {
-                observer.observe(el);
-            });
+      <div class="grid-3">
+        <article class="card-surface reveal">
+          <span class="step-number font-mono">01</span>
+          <h3 class="card-title">Conexão Assistida na API Oficial</h3>
+          <p class="card-text">Em uma call de implantação, conectamos o número oficial da sua clínica na Meta Cloud API com isolamento dedicado e disjuntor ativo.</p>
+        </article>
 
+        <article class="card-surface reveal">
+          <span class="step-number font-mono">02</span>
+          <h3 class="card-title">Treinamento VIP com Suas Regras</h3>
+          <p class="card-text">Alimentamos a IA com especialidades, médicos, unidades, convênios aceitos, regras de triagem e protocolo de encaminhamento humano.</p>
+        </article>
 
-            // 2. A "MÁGICA" DA LARA: SÓ DIGITA QUANDO ESTÁ NA TELA
-            const mensagens = [
-                { tipo: 'cliente', texto: "Olá, gostaria de agendar uma consulta para amanhã. Vocês aceitam convênio SulAmérica?", hora: "Sáb, 23:14" },
-                { tipo: 'lara', texto: "Olá! Aqui é a Lara, assistente virtual da clínica. Aceitamos SulAmérica sim! 💙<br><br>Para amanhã, tenho horários disponíveis com o Dr. Marcos às 14h ou 16h. Qual horário fica melhor para você?", hora: "23:14" },
-                { tipo: 'cliente', texto: "Que rápido! Pode ser às 14h. Obrigada!", hora: "23:15" },
-                { tipo: 'badge', texto: "Agendamento concluído sábado à noite" }
-            ];
+        <article class="card-surface reveal">
+          <span class="step-number font-mono">03</span>
+          <h3 class="card-title">Recepção 24h + CRM no Ar</h3>
+          <p class="card-text">A Lara assume o atendimento inicial em tempo real, gera agendamentos com Voucher e sua equipe acompanha tudo pelo painel web.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-            const chatBox = document.getElementById('chat-box');
-            const typingIndicator = document.getElementById('typing-indicator');
-            const mockupContainer = document.getElementById('mockup-container');
-            let index = 0;
-            let animacaoIniciada = false; // Trava de segurança
+  <!-- 7. Investimento Transparente + Garantia -->
+  <section id="investimento" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker kicker-forest">Investimento Transparente</span>
+        <h2 class="section-title">Tudo o que sua clínica recebe ao ativar a Chama Lara.</h2>
+        <p class="section-lead">Estrutura completa com Setup Assistido e tecnologia oficial para profissionalizar o atendimento da sua clínica.</p>
+      </div>
 
-            function renderizarMensagem(msg) {
-                const div = document.createElement('div');
-                div.className = "flex w-full mensagem-animada";
+      <div class="pricing-grid">
+        <div class="card-surface reveal">
+          <h3 class="card-title" style="margin-bottom: 18px;">Entregáveis inclusos na ativação</h3>
+          <ul class="deliverables-list">
+            <li class="deliverables-item">
+              <span class="check-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div>
+                <strong>Recepcionista IA Lara 24h (Texto, Áudio e Imagem)</strong><br>
+                <span class="card-text">Qualificação humanizada na API Oficial do WhatsApp com memória de contexto.</span>
+              </div>
+            </li>
+            <li class="deliverables-item">
+              <span class="check-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div>
+                <strong>Setup Assistido VIP &amp; Configuração de Unidades</strong><br>
+                <span class="card-text">Conexão guiada da conta Meta e estruturação das regras da sua clínica sem dor de cabeça técnica.</span>
+              </div>
+            </li>
+            <li class="deliverables-item">
+              <span class="check-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div>
+                <strong>Painel CRM Kanban + Inbox com Ajuste em 1 Clique</strong><br>
+                <span class="card-text">Acompanhamento de agendamentos, Vouchers VIP e faturamento fechado por unidade.</span>
+              </div>
+            </li>
+            <li class="deliverables-item">
+              <span class="check-circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div>
+                <strong>Disjuntor Anti-Ban &amp; Suporte Operacional</strong><br>
+                <span class="card-text">Monitoramento da qualidade Meta e suporte técnico direto pelo painel da clínica.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
 
-                if (msg.tipo === 'cliente') {
-                    div.classList.add('justify-end');
-                    div.innerHTML = `<div class="chat-bubble-client p-3 max-w-[85%] text-slate-200 shadow-sm"><p>${msg.texto}</p><span class="text-[10px] text-slate-500 block text-right mt-1">${msg.hora}</span></div>`;
-                } else if (msg.tipo === 'lara') {
-                    div.classList.add('justify-start');
-                    div.innerHTML = `<div class="chat-bubble-lara p-3 max-w-[95%] text-emerald-50 shadow-md relative"><div class="absolute -top-1 -left-1 w-2.5 h-2.5 bg-emerald-400 rounded-full blur-sm animate-pulse"></div><p>${msg.texto}</p><span class="text-[10px] text-emerald-500/70 block text-right mt-1">${msg.hora}</span></div>`;
-                } else if (msg.tipo === 'badge') {
-                    div.classList.add('justify-center', 'mt-1');
-                    div.innerHTML = `<div class="bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 rounded-full px-3 py-1 flex items-center gap-1.5 text-[11px] text-slate-400 shadow-lg"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span></span>${msg.texto}</div>`;
-                }
+        <div class="pricing-vip-card forest-gradient-bg reveal">
+          <div>
+            <span class="price-anchor">Plano Clínicas &amp; Consultórios · Setup Assistido</span>
+            <h3 style="margin: 14px 0 6px; font-size: 1.35rem; font-weight: 800; color: #FFFFFF;">Ativação Completa com Garantia de 7 Dias</h3>
+            <p style="margin: 0; font-size: 0.875rem; color: rgba(226, 236, 229, 0.78);">Implantação conduzida em conjunto para sua equipe começar com segurança.</p>
+          </div>
 
-                chatBox.insertBefore(div, typingIndicator);
-                chatBox.scrollTop = chatBox.scrollHeight;
-            }
+          <div class="price-block">
+            <div class="price-row">
+              <span class="price-label">Taxa única de Setup Assistido</span>
+              <strong class="price-figure font-mono">R$ 1.000</strong>
+            </div>
+            <div class="price-row">
+              <span class="price-label">Mensalidade da plataforma</span>
+              <strong class="price-figure font-mono">R$ 697<span style="font-size: 0.9rem; font-weight: 500;">/mês</span></strong>
+            </div>
+          </div>
 
-            function proximaMensagem() {
-                if (index >= mensagens.length) return;
-                const msgAtual = mensagens[index];
+          <div class="pricing-actions">
+            <button type="button" class="btn btn-copper btn-lg btn-block" data-open-lead-modal data-cta-label="investimento_falar_lara">
+              <span>Falar com a Lara e Testar Agora</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="https://www.asaas.com/c/b5oyemozkkp5tser" target="_blank" rel="noopener noreferrer" class="btn btn-outline-copper btn-block" data-asaas-checkout data-cta-label="investimento_checkout_asaas">
+              Contratar Setup Assistido via Asaas
+            </a>
+          </div>
 
-                if (msgAtual.tipo === 'lara') {
-                    typingIndicator.classList.remove('hidden');
-                    typingIndicator.classList.add('flex');
-                    chatBox.scrollTop = chatBox.scrollHeight;
+          <p class="pricing-footnote">Sem fidelidade abusiva · Ambiente seguro Asaas · Acesso ao painel após ativação</p>
+        </div>
+      </div>
 
-                    setTimeout(() => {
-                        typingIndicator.classList.add('hidden');
-                        typingIndicator.classList.remove('flex');
-                        renderizarMensagem(msgAtual);
-                        index++;
-                        setTimeout(proximaMensagem, 2000);
-                    }, 2500);
-                } else if (msgAtual.tipo === 'badge') {
-                    renderizarMensagem(msgAtual);
-                    index++;
-                } else {
-                    renderizarMensagem(msgAtual);
-                    index++;
-                    setTimeout(proximaMensagem, 800);
-                }
-            }
+      <!-- Garantia de 7 Dias -->
+      <div class="guarantee-card reveal" style="margin-top: 36px;">
+        <div class="guarantee-shield">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <span class="section-kicker kicker-copper" style="margin-bottom: 10px;">Garantia Incondicional de 7 Dias</span>
+        </div>
+        <h3 class="section-title" style="font-size: clamp(1.4rem, 2.5vw, 2rem);">Risco zero para validar na rotina da sua clínica.</h3>
+        <p class="section-lead" style="max-width: 660px; margin: 0 auto;">
+          Se nos primeiros 7 dias após a ativação você entender que a Lara não atende os pacientes da sua clínica com inteligência e clareza, devolvemos <strong>100% do valor do setup</strong> e encerramos a assinatura.
+        </p>
+      </div>
+    </div>
+  </section>
 
-            // OBSERVA O CELULAR: Só dispara o fluxo quando 30% do celular aparecer na tela
-            const chatObserver = new IntersectionObserver((entries) => {
-                if (entries[0].isIntersecting && !animacaoIniciada) {
-                    animacaoIniciada = true; // Impede que dispare duas vezes
-                    setTimeout(proximaMensagem, 600); // Dá um tempinho de 0.6s e começa o show
-                }
-            }, { threshold: 0.3 });
+  <!-- 8. FAQ + CTA Final + Rodapé -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-kicker kicker-forest">Perguntas Frequentes</span>
+        <h2 class="section-title">Dúvidas comuns antes de contratar.</h2>
+      </div>
 
-            chatObserver.observe(mockupContainer);
-        });
-    </script>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>
+            <span>A Lara vai parecer um robô engessado para o meu paciente?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="faq-answer">Não. Diferente de fluxos engessados de "digite 1 para agendar", a Lara usa Inteligência Artificial conversacional em mensagens curtas, entende áudios e fotos, e responde dúvidas reais de procedimentos e convênios até confirmar o agendamento.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>Corro risco de ter o WhatsApp da clínica banido?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="faq-answer">A Chama Lara opera na API Oficial da Meta (WhatsApp Cloud API), sem emuladores não oficiais. Além disso, o painel possui Disjuntor Anti-Ban que monitora a qualidade da conta e protege o número contra excessos.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>E se o paciente relatar um caso urgente ou pedir atendimento humano?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="faq-answer">A Lara reconhece sinais de urgência ou solicitação direta e realiza a transferência imediata para a coluna de Atendimento Humano no CRM, pausando a automação naquela conversa para sua equipe assumir no Inbox.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>Eu preciso saber configurar API da Meta ou código?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="faq-answer">Não. A ativação inclui Setup Assistido: nossa equipe acompanha você passo a passo para conectar o WhatsApp Oficial, cadastrar especialidades, unidades e validar os primeiros atendimentos em produção.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>A Lara entende vários procedimentos, convênios e mais de uma unidade?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="faq-answer">Sim. O painel e o motor da Lara suportam arquitetura multi-unidade com regras específicas de convênios, preparos de exames, horários e equipe para cada unidade da clínica.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Final -->
+  <section class="section">
+    <div class="container">
+      <div class="final-cta-box forest-gradient-bg reveal">
+        <div class="hero-glow"></div>
+        <div class="final-cta-inner">
+          <span class="eyebrow-pill" style="margin-bottom: 16px;">
+            <span class="status-dot"></span>
+            <span>Recepção IA Operante 24h</span>
+          </span>
+          <h2 class="final-cta-title">
+            O fim da demora no WhatsApp da sua clínica. <span class="copper-gradient-text">Conheça a Lara ao vivo.</span>
+          </h2>
+          <p class="final-cta-text">
+            Faça um teste real agora conversando com a Lara no WhatsApp e veja como ela conduz o atendimento do primeiro "olá" ao agendamento confirmado.
+          </p>
+          <div class="final-cta-actions">
+            <button type="button" class="btn btn-copper btn-lg" data-open-lead-modal data-cta-label="cta_final_chamar_lara">
+              <span>Chamar a Lara no WhatsApp</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="https://www.asaas.com/c/b5oyemozkkp5tser" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg" data-asaas-checkout data-cta-label="cta_final_asaas">
+              Contratar Setup Assistido
+            </a>
+          </div>
+          <div class="final-cta-badges">
+            <span>API Oficial Meta</span>
+            <span>·</span>
+            <span>Setup Assistido Incluso</span>
+            <span>·</span>
+            <span>Garantia de 7 Dias</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-legal-box">
+          <strong>&copy; 2026 Chama Lara. Todos os direitos reservados.</strong><br>
+          Contato: contato@chamalara.com.br · WhatsApp: (11) 91663-6535
+        </div>
+        <div class="footer-links">
+          <a href="termos-de-uso.html">Termos de Uso</a>
+          <a href="politica-de-privacidade.html">Política de Privacidade</a>
+          <a href="https://app.chamalara.com.br/login" target="_blank" rel="noopener noreferrer" data-app-login data-cta-label="footer_area_cliente">Área do Cliente</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Pré-WhatsApp (Padrão Executive app.chamalara.com.br/login) -->
+  <div id="lara-lead-modal" class="lara-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-lara" aria-hidden="true">
+    <div class="lara-modal-card">
+      <div class="lara-modal-head forest-gradient-bg">
+        <div>
+          <h3 id="modal-title-lara" class="lara-modal-title">Iniciar Demonstração com a Lara</h3>
+          <p class="lara-modal-sub">Preencha 2 dados rápidos para abrir a conversa personalizada no WhatsApp.</p>
+        </div>
+        <button type="button" class="lara-modal-close" data-close-lead-modal aria-label="Fechar janela">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="lara-modal-body">
+        <form id="lara-lead-form" novalidate>
+          <div class="form-field">
+            <label for="lead-name" class="form-label">Seu nome</label>
+            <input id="lead-name" name="name" type="text" required placeholder="Ex.: Dra. Ana Paula / Rodolfo" class="form-input" autocomplete="name">
+          </div>
+
+          <div class="form-field">
+            <label for="lead-clinic" class="form-label">Clínica ou Especialidade</label>
+            <input id="lead-clinic" name="clinic" type="text" required placeholder="Ex.: Clínica Vida / Odontologia / Dermatologia" class="form-input">
+          </div>
+
+          <div class="form-field">
+            <label for="lead-goal" class="form-label">Objetivo principal</label>
+            <select id="lead-goal" name="goal" class="form-input">
+              <option value="Testar a Lara e ver demonstração">Testar a Lara e ver demonstração</option>
+              <option value="Implantar na minha clínica (Setup Assistido)">Implantar na minha clínica (Setup Assistido)</option>
+              <option value="Clínica com múltiplas unidades">Clínica com múltiplas unidades</option>
+            </select>
+          </div>
+
+          <p id="lead-form-error" class="form-error" role="alert"></p>
+
+          <button type="submit" class="btn btn-copper btn-block">
+            <span>Abrir Conversa no WhatsApp</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+
+          <div class="modal-direct-wrap">
+            <span>Ao continuar você concorda com nossa <a href="politica-de-privacidade.html" style="text-decoration: underline;">Política de Privacidade</a>. </span>
+            <a href="https://wa.me/5511916636535" target="_blank" rel="noopener noreferrer" class="modal-direct-link" data-direct-whatsapp data-cta-label="modal_link_direto">Ou ir direto sem preencher</a>
+          </div>
+        </form>
+
+        <div id="lead-success-box" class="modal-success-box">
+          <div class="icon-box icon-box-forest" style="margin: 0 auto 12px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h4 style="margin: 0 0 6px; font-size: 1.05rem; font-weight: 700;">Atendimento iniciado</h4>
+          <p class="card-text" style="margin-bottom: 16px;">Se o WhatsApp não abriu automaticamente no navegador, toque no botão abaixo:</p>
+          <a id="lead-whatsapp-fallback" href="https://wa.me/5511916636535" target="_blank" rel="noopener noreferrer" class="btn btn-copper btn-block">
+            Continuar no WhatsApp Oficial
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/lara-site.js" defer></script>
 </body>
 </html>
