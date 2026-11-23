@@ -155,7 +155,7 @@
     window.dataLayer.push(data);
   }
 
-  function buildWhatsAppUrl(name, clinic, goal) {
+  function buildWhatsAppUrl(name, clinic, goal, adsStatus, leadVolume) {
     var variant = getPageVariant();
     var lines = [];
     if (name && clinic) {
@@ -166,6 +166,8 @@
           clinic +
           '. ' +
           (goal || 'Quero testar a Lara na minha clínica') +
+          (adsStatus ? ' | Anúncios: ' + adsStatus : '') +
+          (leadVolume ? ' | Leads/dia: ' + leadVolume : '') +
           '. Vim pela página ' +
           variant +
           '.'
@@ -323,6 +325,8 @@
     var form = document.getElementById('lara-lead-form');
     var nameInput = document.getElementById('lead-name');
     var clinicInput = document.getElementById('lead-clinic');
+    var adsSelect = document.getElementById('lead-ads');
+    var volumeSelect = document.getElementById('lead-volume');
     var goalSelect = document.getElementById('lead-goal');
     var errorBox = document.getElementById('lead-form-error');
     var successBox = document.getElementById('lead-success-box');
@@ -391,7 +395,9 @@
         e.preventDefault();
         var name = nameInput ? nameInput.value.trim() : '';
         var clinic = clinicInput ? clinicInput.value.trim() : '';
-        var goal = goalSelect ? goalSelect.value : 'Testar a Lara e ver demonstração';
+        var adsStatus = adsSelect ? adsSelect.value : '';
+        var leadVolume = volumeSelect ? volumeSelect.value : '';
+        var goal = goalSelect ? goalSelect.value : 'Quero implantar na minha clínica (Setup 48h)';
 
         if (!name || name.length < 2 || !clinic || clinic.length < 2) {
           if (errorBox) {
@@ -403,10 +409,12 @@
 
         if (errorBox) errorBox.classList.remove('is-visible');
 
-        var waUrl = buildWhatsAppUrl(name, clinic, goal);
+        var waUrl = buildWhatsAppUrl(name, clinic, goal, adsStatus, leadVolume);
 
         pushEvent('whatsapp_lead_submit', {
           lead_clinic: clinic,
+          lead_ads: adsStatus || 'nao_informado',
+          lead_volume: leadVolume || 'nao_informado',
           lead_goal: goal,
         });
 
