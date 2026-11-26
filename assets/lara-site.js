@@ -3,10 +3,14 @@
 
   var WHATSAPP_NUMBER = '5511916636535';
   var ATTRIBUTION_STORAGE_KEY = 'chamalara_attribution';
+  var ATTRIBUTION_COOKIE_NAME = 'chamalara_attr';
+  var DIAGNOSTIC_STORAGE_KEY = 'chamalara_diagnostico_result';
+  var DIAGNOSTIC_WEBHOOK_URL = window.CHAMA_LARA_DIAGNOSTIC_WEBHOOK || '';
   var TRACKING_PARAMS = [
     'gclid',
     'gbraid',
     'wbraid',
+    'fbclid',
     'utm_source',
     'utm_medium',
     'utm_campaign',
@@ -107,11 +111,45 @@
     return (document.body && document.body.dataset && document.body.dataset.pageVariant) || 'principal';
   }
 
+  function readCookie(name) {
+    try {
+      var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+      return match ? decodeURIComponent(match[1]) : '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function writeCookie(name, value, days) {
+    try {
+      var expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie =
+        name +
+        '=' +
+        encodeURIComponent(value) +
+        '; expires=' +
+        expires +
+        '; path=/; SameSite=Lax';
+    } catch (_) {
+      // Ignora caso cookies estejam bloqueados
+    }
+  }
+
   function readAttribution() {
     var stored = {};
     try {
-      var raw = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
-      if (raw) stored = JSON.parse(raw) || {};
+      var rawLocal = window.localStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+      if (rawLocal) {
+        stored = JSON.parse(rawLocal) || {};
+      } else {
+        var rawSession = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+        if (rawSession) {
+          stored = JSON.parse(rawSession) || {};
+        } else {
+          var rawCookie = readCookie(ATTRIBUTION_COOKIE_NAME);
+          if (rawCookie) stored = JSON.parse(rawCookie) || {};
+        }
+      }
     } catch (_) {
       stored = {};
     }
@@ -126,12 +164,26 @@
       }
     });
 
+    var fbp = readCookie('_fbp');
+    if (fbp && stored._fbp !== fbp) {
+      stored._fbp = fbp;
+      updated = true;
+    }
+    var fbc = readCookie('_fbc');
+    if (fbc && stored._fbc !== fbc) {
+      stored._fbc = fbc;
+      updated = true;
+    }
+
     if (updated) {
+      var serialized = JSON.stringify(stored);
       try {
-        window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(stored));
+        window.localStorage.setItem(ATTRIBUTION_STORAGE_KEY, serialized);
+        window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, serialized);
       } catch (_) {
         // Ignora caso storage esteja bloqueado
       }
+      writeCookie(ATTRIBUTION_COOKIE_NAME, serialized, 90);
     }
     return stored;
   }
@@ -449,9 +501,288 @@
     });
   }
 
+  function formatBRL(value) {
+    var num = Math.round(Number(value) || 0);
+    return 'R$ ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function initDiagnosticWizard() {
+    var form = document.getElementById('lara-diagnostic-form');
+    if (!form) return;
+
+    var steps = Array.prototype.slice.call(form.querySelectorAll('.wizard-step'));
+    var stepLabel = document.getElementById('wizard-step-label');
+    var stepPercent = document.getElementById('wizard-step-percent');
+    var progressBar = document.getElementById('wizard-progressbar');
+    var progressFill = document.getElementById('wizard-progress-fill');
+    var errorBox = document.getElementById('diag-form-error');
+    var currentStep = 1;
+    var startedEventSent = false;
+
+    var state = {
+      specialty: 'Clínica / Consultório',
+      dailyLeads: 18,
+      dailyLeadsLabel: '10 a 25 leads/dia',
+      responseLossRate: 0.22,
+      responseLabel: '15 a 30 minutos',
+      avgTicket: 450,
+      ticketLabel: 'R$ 250 a R$ 600',
+    };
+
+    function goToStep(stepNum) {
+      currentStep = Math.max(1, Math.min(steps.length, stepNum));
+      steps.forEach(function (el) {
+        var isTarget = Number(el.dataset.step) === currentStep;
+        el.classList.toggle('is-active', isTarget);
+      });
+      var pct = Math.round((currentStep / steps.length) * 100);
+      if (stepLabel) stepLabel.textContent = 'Passo ' + currentStep + ' de ' + steps.length;
+      if (stepPercent) stepPercent.textContent = pct + '%';
+      if (progressFill) progressFill.style.width = pct + '%';
+      if (progressBar) progressBar.setAttribute('aria-valuenow', String(pct));
+
+      if (currentStep === 5) {
+        var nameField = document.getElementById('diag-name');
+        if (nameField) {
+          window.setTimeout(function () {
+            nameField.focus();
+          }, 50);
+        }
+      }
+    }
+
+    form.addEventListener('click', function (e) {
+      var opt = e.target && e.target.closest ? e.target.closest('.wizard-option') : null;
+      if (opt) {
+        if (!startedEventSent) {
+          startedEventSent = true;
+          pushEvent('diagnostic_start', { funnel_step: 'calculadora_raio_x' });
+        }
+
+        var field = opt.dataset.field;
+        var val = opt.dataset.value;
+        var label = opt.dataset.label || val;
+
+        if (field === 'specialty') {
+          state.specialty = val;
+        } else if (field === 'dailyLeads') {
+          state.dailyLeads = Number(val) || 18;
+          state.dailyLeadsLabel = label;
+        } else if (field === 'responseLossRate') {
+          state.responseLossRate = Number(val) || 0.22;
+          state.responseLabel = label;
+        } else if (field === 'avgTicket') {
+          state.avgTicket = Number(val) || 450;
+          state.ticketLabel = label;
+        }
+
+        var parentStep = opt.closest('.wizard-step');
+        if (parentStep) {
+          Array.prototype.slice
+            .call(parentStep.querySelectorAll('.wizard-option'))
+            .forEach(function (btn) {
+              btn.classList.remove('is-selected');
+            });
+          opt.classList.add('is-selected');
+        }
+
+        window.setTimeout(function () {
+          goToStep(currentStep + 1);
+        }, 120);
+        return;
+      }
+
+      var backBtn = e.target && e.target.closest ? e.target.closest('[data-wizard-back]') : null;
+      if (backBtn) {
+        e.preventDefault();
+        goToStep(currentStep - 1);
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameInput = document.getElementById('diag-name');
+      var clinicInput = document.getElementById('diag-clinic');
+      var whatsappInput = document.getElementById('diag-whatsapp');
+      var emailInput = document.getElementById('diag-email');
+
+      var name = nameInput ? nameInput.value.trim() : '';
+      var clinic = clinicInput ? clinicInput.value.trim() : '';
+      var whatsapp = whatsappInput ? whatsappInput.value.trim() : '';
+      var email = emailInput ? emailInput.value.trim() : '';
+
+      if (!name || name.length < 2 || !clinic || clinic.length < 2 || whatsapp.replace(/\D/g, '').length < 10 || email.indexOf('@') < 1) {
+        if (errorBox) {
+          errorBox.textContent = 'Preencha nome, clínica, WhatsApp com DDD e um e-mail válido para liberar seu Raio-X.';
+          errorBox.classList.add('is-visible');
+        }
+        return;
+      }
+
+      if (errorBox) errorBox.classList.remove('is-visible');
+
+      // Fórmula conservadora (22 dias úteis + leads de fds, 28% conversão potencial em consulta, perda por demora + no-show)
+      var monthlyLeads = state.dailyLeads * 26;
+      var lostPatients = Math.max(4, Math.round(monthlyLeads * 0.25 * state.responseLossRate));
+      var monthlyLoss = lostPatients * state.avgTicket;
+      var yearlyLoss = monthlyLoss * 12;
+
+      var resultPayload = {
+        name: name,
+        clinic: clinic,
+        whatsapp: whatsapp,
+        email: email,
+        specialty: state.specialty,
+        dailyLeads: state.dailyLeads,
+        dailyLeadsLabel: state.dailyLeadsLabel,
+        responseLossRate: state.responseLossRate,
+        responseLabel: state.responseLabel,
+        avgTicket: state.avgTicket,
+        ticketLabel: state.ticketLabel,
+        lostPatients: lostPatients,
+        monthlyLoss: monthlyLoss,
+        yearlyLoss: yearlyLoss,
+        attribution: attribution,
+        createdAt: new Date().toISOString(),
+      };
+
+      try {
+        window.localStorage.setItem(DIAGNOSTIC_STORAGE_KEY, JSON.stringify(resultPayload));
+      } catch (_) {
+        // Ignora caso storage esteja bloqueado
+      }
+
+      pushEvent('lead_magnet_submit', {
+        lead_magnet_name: 'raio_x_vazamento_whatsapp',
+        lead_specialty: state.specialty,
+        estimated_monthly_loss: monthlyLoss,
+        estimated_lost_patients: lostPatients,
+      });
+
+      if (DIAGNOSTIC_WEBHOOK_URL) {
+        try {
+          fetch(DIAGNOSTIC_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(resultPayload),
+            keepalive: true,
+          }).catch(function () {});
+        } catch (_) {
+          // Falha silenciosa para nunca travar o redirecionamento do usuário
+        }
+      }
+
+      window.location.href = '../obrigado/index.html';
+    });
+  }
+
+  function initBridgePage() {
+    if (getPageVariant() !== 'obrigado') return;
+
+    var data = null;
+    try {
+      var raw = window.localStorage.getItem(DIAGNOSTIC_STORAGE_KEY);
+      if (raw) data = JSON.parse(raw);
+    } catch (_) {
+      data = null;
+    }
+
+    var greetingEl = document.getElementById('bridge-greeting');
+    var monthlyLossEl = document.getElementById('bridge-monthly-loss');
+    var lostPatientsEl = document.getElementById('bridge-lost-patients');
+    var kpiMonthEl = document.getElementById('bridge-kpi-month');
+    var kpiYearEl = document.getElementById('bridge-kpi-year');
+    var kpiParamsEl = document.getElementById('bridge-kpi-params');
+
+    var displayLoss = data && data.monthlyLoss ? data.monthlyLoss : 11880;
+    var displayYear = data && data.yearlyLoss ? data.yearlyLoss : displayLoss * 12;
+    var displayPatients = data && data.lostPatients ? data.lostPatients : 26;
+
+    if (data && data.name && greetingEl) {
+      greetingEl.textContent = 'Raio-X de ' + data.name + ' · ' + data.clinic;
+    }
+    if (monthlyLossEl) monthlyLossEl.textContent = formatBRL(displayLoss) + '/mês';
+    if (lostPatientsEl) lostPatientsEl.textContent = displayPatients + ' agendamentos perdidos/mês';
+    if (kpiMonthEl) kpiMonthEl.textContent = formatBRL(displayLoss);
+    if (kpiYearEl) kpiYearEl.textContent = formatBRL(displayYear);
+    if (kpiParamsEl && data) {
+      kpiParamsEl.textContent = data.dailyLeadsLabel + ' · ' + data.responseLabel;
+    }
+
+    // Renderiza player do YouTube automaticamente se o ID do vídeo Não Listado de 90s for configurado
+    var videoContainer = document.getElementById('bridge-video-container');
+    if (videoContainer && videoContainer.dataset.bridgeVideoId) {
+      var vid = videoContainer.dataset.bridgeVideoId.trim();
+      if (vid) {
+        videoContainer.innerHTML =
+          '<div class="bridge-video-embed"><iframe src="https://www.youtube-nocookie.com/embed/' +
+          encodeURIComponent(vid) +
+          '?rel=0&modestbranding=1" title="Como estancar o vazamento no WhatsApp da sua clínica" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+      }
+    }
+
+    // Monta CTA personalizado do WhatsApp com resumo do Raio-X + Ref GCLID
+    var bridgeMsg = data
+      ? 'Olá! Sou ' +
+        data.name +
+        ', da ' +
+        data.clinic +
+        ' (' +
+        data.specialty +
+        '). Acabei de fazer o Raio-X do WhatsApp (estimativa de ' +
+        formatBRL(displayLoss) +
+        '/mês de vazamento) e quero testar a Lara ao vivo.'
+      : 'Olá! Acabei de ver o Raio-X do WhatsApp e os 5 Scripts Anti-No-Show e quero testar a Lara ao vivo na minha clínica.';
+
+    if (attribution.gclid) {
+      bridgeMsg += ' [Ref: ' + attribution.gclid.slice(-10) + ']';
+    }
+
+    var bridgeWaUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(bridgeMsg);
+    var bridgeCtas = Array.prototype.slice.call(document.querySelectorAll('[data-bridge-wa-cta]'));
+    bridgeCtas.forEach(function (cta) {
+      cta.setAttribute('href', bridgeWaUrl);
+      cta.addEventListener('click', function () {
+        pushEvent('thankyou_bridge_cta_click', {
+          estimated_monthly_loss: displayLoss,
+          cta_source: cta.id || 'scripts_bottom_cta',
+        });
+      });
+    });
+
+    // Botões copiar script
+    var copyButtons = Array.prototype.slice.call(document.querySelectorAll('[data-copy-target]'));
+    copyButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.dataset.copyTarget;
+        var pre = targetId ? document.getElementById(targetId) : null;
+        if (!pre) return;
+        var text = pre.textContent.trim();
+        var originalLabel = btn.textContent;
+
+        function markCopied() {
+          btn.textContent = 'Script copiado!';
+          btn.classList.add('is-copied');
+          window.setTimeout(function () {
+            btn.textContent = originalLabel;
+            btn.classList.remove('is-copied');
+          }, 2000);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(markCopied);
+        } else {
+          markCopied();
+        }
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initScrollReveal();
     initChatMockup();
     initLeadModalAndTracking();
+    initDiagnosticWizard();
+    initBridgePage();
   });
 })();
