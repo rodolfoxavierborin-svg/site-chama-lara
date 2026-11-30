@@ -38,7 +38,7 @@
 ---
 
 ## 3. Gargalo Atual & Próximos Passos
-- **Status atual:** Funil e entrega de e-mail + Telegram **validados ponta a ponta**, e vídeo demo principal publicado no YouTube (`NksfkTvanZ8` — *"Recepcionista IA no WhatsApp para Clínicas Demo Real"*). O gargalo agora é **gerar conversas qualificadas e vendas manuais** (Estágio 3 → 4) usando o vídeo `NksfkTvanZ8` e `/diagnostico/` como ativos diários.
+- **Status atual:** Funil e entrega de e-mail + Telegram **validados ponta a ponta**, vídeo demo principal publicado no YouTube (`NksfkTvanZ8` — *"Recepcionista IA no WhatsApp para Clínicas Demo Real"*) e integrado por *facade* leve (click-to-load) na Seção 4 das 4 LPs (`/`, `/agente-de-ia-para-clinica/`, `/chatbot-para-clinicas/`, `/chatbot-saude/`). O gargalo agora é **gerar conversas qualificadas e vendas manuais** (Estágio 3 → 4) usando o vídeo `NksfkTvanZ8` e `/diagnostico/` como ativos diários.
 - **Próximas frentes imediatas:**
   1. **Outbound Cirúrgico Diário (Motor Principal):** 20 abordagens/dia em clínicas que já anunciam e demoram `>15 min` no WhatsApp, enviando `NksfkTvanZ8` + `/diagnostico/`, além de resposta em `<10 min` aos alertas no Telegram.
   2. **YouTube (`@RodolfoXBorin` — Motor Secundário):**

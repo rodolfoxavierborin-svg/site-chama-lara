@@ -778,11 +778,52 @@
     });
   }
 
+  function initYouTubeFacades() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-yt-facade]'));
+    if (!buttons.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var vid = (btn.dataset.ytFacade || '').trim();
+        if (!vid) return;
+
+        var title = btn.dataset.ytTitle || 'Demonstração real Chama Lara';
+        var source = btn.dataset.ytSource || 'lp_section4';
+
+        pushEvent('demo_video_play', {
+          video_id: vid,
+          video_source: source,
+        });
+
+        var wrapper = document.createElement('div');
+        wrapper.className = 'bridge-video-embed';
+
+        var iframe = document.createElement('iframe');
+        iframe.src =
+          'https://www.youtube-nocookie.com/embed/' +
+          encodeURIComponent(vid) +
+          '?rel=0&modestbranding=1&autoplay=1';
+        iframe.title = title;
+        iframe.setAttribute(
+          'allow',
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
+        );
+        iframe.allowFullscreen = true;
+
+        wrapper.appendChild(iframe);
+        if (btn.parentNode) {
+          btn.parentNode.replaceChild(wrapper, btn);
+        }
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initScrollReveal();
     initChatMockup();
     initLeadModalAndTracking();
     initDiagnosticWizard();
     initBridgePage();
+    initYouTubeFacades();
   });
 })();
