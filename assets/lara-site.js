@@ -5,7 +5,7 @@
   var ATTRIBUTION_STORAGE_KEY = 'chamalara_attribution';
   var ATTRIBUTION_COOKIE_NAME = 'chamalara_attr';
   var DIAGNOSTIC_STORAGE_KEY = 'chamalara_diagnostico_result';
-  var DIAGNOSTIC_WEBHOOK_URL = window.CHAMA_LARA_DIAGNOSTIC_WEBHOOK || '';
+  var DIAGNOSTIC_WEBHOOK_URL = window.CHAMA_LARA_DIAGNOSTIC_WEBHOOK || 'https://api.rodolfoxborin.com.br/webhook/chamalara-diagnostico-lead';
   var TRACKING_PARAMS = [
     'gclid',
     'gbraid',
