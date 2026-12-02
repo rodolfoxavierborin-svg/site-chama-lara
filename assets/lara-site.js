@@ -5,7 +5,9 @@
   var ATTRIBUTION_STORAGE_KEY = 'chamalara_attribution';
   var ATTRIBUTION_COOKIE_NAME = 'chamalara_attr';
   var DIAGNOSTIC_STORAGE_KEY = 'chamalara_diagnostico_result';
+  var MODAL_LEAD_STORAGE_KEY = 'chamalara_last_modal_lead';
   var DIAGNOSTIC_WEBHOOK_URL = window.CHAMA_LARA_DIAGNOSTIC_WEBHOOK || 'https://api.rodolfoxborin.com.br/webhook/chamalara-diagnostico-lead';
+  var MODAL_WEBHOOK_URL = window.CHAMA_LARA_MODAL_WEBHOOK || '';
   var TRACKING_PARAMS = [
     'gclid',
     'gbraid',
@@ -101,6 +103,32 @@
       {
         type: 'badge',
         text: 'Voucher VIP & Agendamento confirmado · Sáb 23:15',
+      },
+    ],
+    'b2b-assistente': [
+      {
+        type: 'client',
+        text: 'Oi! Vi no Google. Vocês fazem atendimento/orçamento pelo WhatsApp para empresa de serviços? Recebo uns 40 contatos/dia.',
+        time: 'Seg, 21:08',
+      },
+      {
+        type: 'lara',
+        text: 'Olá! Fazemos sim. Atendemos empresas de serviços, clínicas e operações comerciais.<br><br>Sua secretária IA responde texto e áudio na hora, qualifica quem tem perfil e envia agendamento ou orçamento pronto direto no CRM Kanban.',
+        time: '21:08',
+      },
+      {
+        type: 'client',
+        text: '[Áudio 0:18] Perfeito, hoje perdemos vendas à noite e temos medo de bloqueio no número.',
+        time: '21:09',
+      },
+      {
+        type: 'lara',
+        text: 'Entendi seu áudio! Aqui rodamos direto na API Oficial da Meta com Disjuntor Anti-Ban — sem risco de cair como bots de QR Code.<br><br>Qual o segmento e a cidade da sua empresa para eu montar seu fluxo?',
+        time: '21:09',
+      },
+      {
+        type: 'badge',
+        text: 'Lead qualificado & registrado no CRM Kanban · Seg 21:09',
       },
     ],
   };
@@ -207,8 +235,51 @@
     window.dataLayer.push(data);
   }
 
+  function normalizePhoneE164(rawPhone) {
+    var digits = String(rawPhone || '').replace(/\D+/g, '');
+    if (!digits) return '';
+    if (digits.length === 10 || digits.length === 11) {
+      return '+55' + digits;
+    }
+    if ((digits.length === 12 || digits.length === 13) && digits.indexOf('55') === 0) {
+      return '+' + digits;
+    }
+    return '';
+  }
+
+  function buildUserData(phone, email) {
+    var userData = {};
+    var cleanEmail = String(email || '').trim().toLowerCase();
+    var normalizedPhone = normalizePhoneE164(phone);
+    if (cleanEmail && cleanEmail.indexOf('@') > 0 && cleanEmail.indexOf('.', cleanEmail.indexOf('@')) > 0) {
+      userData.email = cleanEmail;
+    }
+    if (normalizedPhone) {
+      userData.phone_number = normalizedPhone;
+    }
+    return Object.keys(userData).length > 0 ? userData : null;
+  }
+
+  function persistModalLead(leadPayload) {
+    var serialized = JSON.stringify(leadPayload);
+    try {
+      window.localStorage.setItem(MODAL_LEAD_STORAGE_KEY, serialized);
+    } catch (_) {
+      // Ignora caso storage esteja bloqueado
+    }
+    if (MODAL_WEBHOOK_URL && navigator.sendBeacon) {
+      try {
+        var blob = new Blob([serialized], { type: 'application/json' });
+        navigator.sendBeacon(MODAL_WEBHOOK_URL, blob);
+      } catch (_) {
+        // Ignora erro de rede não-bloqueante antes do redirecionamento
+      }
+    }
+  }
+
   function buildWhatsAppUrl(name, clinic, goal, adsStatus, leadVolume) {
     var variant = getPageVariant();
+    var isB2BMulti = variant === 'assistente-virtual-whatsapp';
     var lines = [];
     if (name && clinic) {
       lines.push(
@@ -217,7 +288,7 @@
           ', da ' +
           clinic +
           '. ' +
-          (goal || 'Quero testar a Lara na minha clínica') +
+          (goal || (isB2BMulti ? 'Quero testar a Assistente Virtual Lara na minha empresa' : 'Quero testar a Lara na minha clínica')) +
           (adsStatus ? ' | Anúncios: ' + adsStatus : '') +
           (leadVolume ? ' | Leads/dia: ' + leadVolume : '') +
           '. Vim pela página ' +
@@ -226,9 +297,13 @@
       );
     } else {
       lines.push(
-        'Olá! Quero testar a Lara e agendar uma demonstração para minha clínica (página ' +
-          variant +
-          ').'
+        isB2BMulti
+          ? 'Olá! Quero testar a Assistente Virtual Lara e agendar uma demonstração para minha empresa (página ' +
+              variant +
+              ').'
+          : 'Olá! Quero testar a Lara e agendar uma demonstração para minha clínica (página ' +
+              variant +
+              ').'
       );
     }
 
@@ -377,6 +452,8 @@
     var form = document.getElementById('lara-lead-form');
     var nameInput = document.getElementById('lead-name');
     var clinicInput = document.getElementById('lead-clinic');
+    var phoneInput = document.getElementById('lead-phone');
+    var emailInput = document.getElementById('lead-email');
     var adsSelect = document.getElementById('lead-ads');
     var volumeSelect = document.getElementById('lead-volume');
     var goalSelect = document.getElementById('lead-goal');
@@ -445,15 +522,25 @@
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        var variant = getPageVariant();
         var name = nameInput ? nameInput.value.trim() : '';
         var clinic = clinicInput ? clinicInput.value.trim() : '';
+        var phone = phoneInput ? phoneInput.value.trim() : '';
+        var email = emailInput ? emailInput.value.trim() : '';
         var adsStatus = adsSelect ? adsSelect.value : '';
         var leadVolume = volumeSelect ? volumeSelect.value : '';
-        var goal = goalSelect ? goalSelect.value : 'Quero implantar na minha clínica (Setup 48h)';
+        var defaultGoal =
+          variant === 'assistente-virtual-whatsapp'
+            ? 'Quero implantar Secretária IA e CRM Kanban (Setup 48h)'
+            : 'Quero implantar na minha clínica (Setup 48h)';
+        var goal = goalSelect ? goalSelect.value : defaultGoal;
 
         if (!name || name.length < 2 || !clinic || clinic.length < 2) {
           if (errorBox) {
-            errorBox.textContent = 'Preencha seu nome e o nome/especialidade da clínica para iniciar no WhatsApp.';
+            errorBox.textContent =
+              variant === 'assistente-virtual-whatsapp'
+                ? 'Preencha seu nome e o nome/segmento da empresa para iniciar no WhatsApp.'
+                : 'Preencha seu nome e o nome/especialidade da clínica para iniciar no WhatsApp.';
             errorBox.classList.add('is-visible');
           }
           return;
@@ -462,13 +549,34 @@
         if (errorBox) errorBox.classList.remove('is-visible');
 
         var waUrl = buildWhatsAppUrl(name, clinic, goal, adsStatus, leadVolume);
+        var userData = buildUserData(phone, email);
 
-        pushEvent('whatsapp_lead_submit', {
+        persistModalLead({
+          timestamp: new Date().toISOString(),
+          page_variant: variant,
+          name: name,
+          clinic: clinic,
+          phone: phone || null,
+          email: email || null,
+          ads: adsStatus || 'nao_informado',
+          volume: leadVolume || 'nao_informado',
+          goal: goal,
+          attribution: attribution,
+        });
+
+        var eventPayload = {
           lead_clinic: clinic,
           lead_ads: adsStatus || 'nao_informado',
           lead_volume: leadVolume || 'nao_informado',
           lead_goal: goal,
-        });
+          lead_source: 'modal_submit',
+        };
+        if (userData) {
+          eventPayload.user_data = userData;
+        }
+
+        pushEvent('whatsapp_lead_submit', eventPayload);
+        pushEvent('whatsapp_lead_click', eventPayload);
 
         if (fallbackLink) {
           fallbackLink.setAttribute('href', waUrl);
