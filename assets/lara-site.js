@@ -7,7 +7,7 @@
   var DIAGNOSTIC_STORAGE_KEY = 'chamalara_diagnostico_result';
   var MODAL_LEAD_STORAGE_KEY = 'chamalara_last_modal_lead';
   var DIAGNOSTIC_WEBHOOK_URL = window.CHAMA_LARA_DIAGNOSTIC_WEBHOOK || 'https://api.rodolfoxborin.com.br/webhook/chamalara-diagnostico-lead';
-  var MODAL_WEBHOOK_URL = window.CHAMA_LARA_MODAL_WEBHOOK || '';
+  var MODAL_WEBHOOK_URL = window.CHAMA_LARA_MODAL_WEBHOOK || 'https://api.rodolfoxborin.com.br/webhook/chamalara-modal-lead';
   var TRACKING_PARAMS = [
     'gclid',
     'gbraid',
@@ -267,10 +267,19 @@
     } catch (_) {
       // Ignora caso storage esteja bloqueado
     }
-    if (MODAL_WEBHOOK_URL && navigator.sendBeacon) {
+    if (MODAL_WEBHOOK_URL) {
       try {
-        var blob = new Blob([serialized], { type: 'application/json' });
-        navigator.sendBeacon(MODAL_WEBHOOK_URL, blob);
+        if (window.fetch) {
+          fetch(MODAL_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: serialized,
+            keepalive: true,
+          }).catch(function () {});
+        } else if (navigator.sendBeacon) {
+          var blob = new Blob([serialized], { type: 'application/json' });
+          navigator.sendBeacon(MODAL_WEBHOOK_URL, blob);
+        }
       } catch (_) {
         // Ignora erro de rede não-bloqueante antes do redirecionamento
       }
