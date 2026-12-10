@@ -286,34 +286,29 @@
     }
   }
 
-  function buildWhatsAppUrl(name, clinic, goal, adsStatus, leadVolume) {
+  function formatBrazilPhoneInput(raw) {
+    var digits = String(raw || '').replace(/\D+/g, '').slice(0, 11);
+    if (!digits) return '';
+    if (digits.length <= 2) return '(' + digits;
+    if (digits.length <= 6) return '(' + digits.slice(0, 2) + ') ' + digits.slice(2);
+    if (digits.length <= 10) {
+      return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 6) + '-' + digits.slice(6);
+    }
+    return '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 7) + '-' + digits.slice(7);
+  }
+
+  function buildWhatsAppUrl(name, clinic, leadVolume) {
     var variant = getPageVariant();
     var isB2BMulti = variant === 'assistente-virtual-whatsapp';
+    var targetLabel = isB2BMulti ? 'a nossa empresa' : 'a nossa clínica';
     var lines = [];
     if (name && clinic) {
-      lines.push(
-        'Olá! Sou ' +
-          name +
-          ', da ' +
-          clinic +
-          '. ' +
-          (goal || (isB2BMulti ? 'Quero testar a Assistente Virtual Lara na minha empresa' : 'Quero testar a Lara na minha clínica')) +
-          (adsStatus ? ' | Anúncios: ' + adsStatus : '') +
-          (leadVolume ? ' | Leads/dia: ' + leadVolume : '') +
-          '. Vim pela página ' +
-          variant +
-          '.'
-      );
+      var volumeSentence = leadVolume
+        ? ' Recebemos ' + leadVolume + ' no WhatsApp e quero entender como funciona para ' + targetLabel + '.'
+        : ' Quero entender como funciona para ' + targetLabel + '.';
+      lines.push('Oi Lara! Sou ' + name + ', da ' + clinic + '.' + volumeSentence);
     } else {
-      lines.push(
-        isB2BMulti
-          ? 'Olá! Quero testar a Assistente Virtual Lara e agendar uma demonstração para minha empresa (página ' +
-              variant +
-              ').'
-          : 'Olá! Quero testar a Lara e agendar uma demonstração para minha clínica (página ' +
-              variant +
-              ').'
-      );
+      lines.push('Oi Lara! Quero entender como funciona para ' + targetLabel + '.');
     }
 
     if (attribution.gclid) {
@@ -528,36 +523,58 @@
       });
     });
 
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function () {
+        phoneInput.value = formatBrazilPhoneInput(phoneInput.value);
+      });
+    }
+
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var variant = getPageVariant();
+        var isB2BMulti = variant === 'assistente-virtual-whatsapp';
         var name = nameInput ? nameInput.value.trim() : '';
         var clinic = clinicInput ? clinicInput.value.trim() : '';
         var phone = phoneInput ? phoneInput.value.trim() : '';
+        var normalizedPhone = normalizePhoneE164(phone);
         var email = emailInput ? emailInput.value.trim() : '';
         var adsStatus = adsSelect ? adsSelect.value : '';
         var leadVolume = volumeSelect ? volumeSelect.value : '';
-        var defaultGoal =
-          variant === 'assistente-virtual-whatsapp'
-            ? 'Quero implantar Secretária IA e CRM Kanban (Setup 48h)'
-            : 'Quero implantar na minha clínica (Setup 48h)';
-        var goal = goalSelect ? goalSelect.value : defaultGoal;
+        var goal = goalSelect ? goalSelect.value : 'plano_e_orcamento_1_para_1';
 
-        if (!name || name.length < 2 || !clinic || clinic.length < 2) {
+        if (!name || name.length < 2) {
           if (errorBox) {
-            errorBox.textContent =
-              variant === 'assistente-virtual-whatsapp'
-                ? 'Preencha seu nome e o nome/segmento da empresa para iniciar no WhatsApp.'
-                : 'Preencha seu nome e o nome/especialidade da clínica para iniciar no WhatsApp.';
+            errorBox.textContent = 'Preencha seu nome para receber seu plano no WhatsApp.';
             errorBox.classList.add('is-visible');
           }
+          if (nameInput) nameInput.focus();
+          return;
+        }
+
+        if (!normalizedPhone) {
+          if (errorBox) {
+            errorBox.textContent = 'Informe um WhatsApp válido com DDD (ex.: (11) 99999-9999).';
+            errorBox.classList.add('is-visible');
+          }
+          if (phoneInput) phoneInput.focus();
+          return;
+        }
+
+        if (!clinic || clinic.length < 2) {
+          if (errorBox) {
+            errorBox.textContent = isB2BMulti
+              ? 'Informe o nome e o segmento da sua empresa para continuar.'
+              : 'Informe o nome e a especialidade da sua clínica para continuar.';
+            errorBox.classList.add('is-visible');
+          }
+          if (clinicInput) clinicInput.focus();
           return;
         }
 
         if (errorBox) errorBox.classList.remove('is-visible');
 
-        var waUrl = buildWhatsAppUrl(name, clinic, goal, adsStatus, leadVolume);
+        var waUrl = buildWhatsAppUrl(name, clinic, leadVolume);
         var userData = buildUserData(phone, email);
 
         persistModalLead({
@@ -565,7 +582,8 @@
           page_variant: variant,
           name: name,
           clinic: clinic,
-          phone: phone || null,
+          phone: normalizedPhone,
+          phone_raw: phone,
           email: email || null,
           ads: adsStatus || 'nao_informado',
           volume: leadVolume || 'nao_informado',
@@ -575,7 +593,6 @@
 
         var eventPayload = {
           lead_clinic: clinic,
-          lead_ads: adsStatus || 'nao_informado',
           lead_volume: leadVolume || 'nao_informado',
           lead_goal: goal,
           lead_source: 'modal_submit',
@@ -789,7 +806,7 @@
         }
       }
 
-      window.location.href = '../obrigado/index.html';
+      window.location.href = '/obrigado/';
     });
   }
 

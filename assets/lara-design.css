@@ -2543,3 +2543,178 @@ select:focus-visible {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Refinamento Mobile (360px - 639px) para todas as LPs 1-para-1 */
+html,
+body {
+  overflow-x: clip;
+}
+
+.lara-modal-card {
+  max-height: 92dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .header-inner {
+    min-height: 56px;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    height: 20px;
+  }
+
+  .header-actions .btn-sm {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    min-height: 38px;
+  }
+
+  .hero-section {
+    padding: 20px 0 36px;
+  }
+
+  .hero-grid {
+    gap: 24px;
+  }
+
+  .eyebrow-pill {
+    font-size: 0.7rem;
+    padding: 5px 11px;
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.68rem, 7vw, 2.1rem);
+    line-height: 1.12;
+    margin-bottom: 10px;
+  }
+
+  .hero-subtitle {
+    font-size: 0.98rem;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .hero-description {
+    font-size: 0.92rem;
+    line-height: 1.52;
+    margin-bottom: 18px;
+  }
+
+  .hero-cta-group .btn-lg,
+  .demo-video-cta-wrap .btn,
+  .final-cta-actions .btn-lg,
+  .pricing-actions .btn-lg {
+    width: 100%;
+    min-height: 50px;
+    padding: 13px 16px;
+    font-size: 0.92rem;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-trust-row {
+    gap: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .card-surface,
+  .pricing-vip-card,
+  .fit-card {
+    padding: 20px 18px;
+  }
+
+  .app-exec-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .demo-video-info {
+    padding: 20px 18px;
+  }
+
+  .final-cta-box {
+    padding: 34px 18px;
+    border-radius: 20px;
+  }
+
+  .final-cta-title {
+    font-size: clamp(1.45rem, 6.4vw, 1.85rem);
+  }
+
+  .final-cta-text {
+    font-size: 0.94rem;
+  }
+
+  .final-cta-badges {
+    font-size: 0.75rem;
+    gap: 6px;
+  }
+
+  .faq-item summary {
+    padding: 16px;
+    font-size: 0.94rem;
+    gap: 10px;
+  }
+
+  .faq-answer {
+    padding: 0 16px 16px;
+    font-size: 0.9rem;
+  }
+
+  .footer-grid {
+    text-align: center;
+    gap: 14px;
+  }
+
+  .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .lara-modal-backdrop {
+    padding: 10px;
+  }
+
+  .lara-modal-head {
+    padding: 16px 18px;
+  }
+
+  .lara-modal-title {
+    font-size: 1.02rem;
+    line-height: 1.28;
+  }
+
+  .lara-modal-sub {
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .lara-modal-body {
+    padding: 18px;
+  }
+
+  .form-input {
+    font-size: 16px;
+    padding: 12px 14px;
+    min-height: 46px;
+  }
+}
