@@ -433,12 +433,6 @@
       return;
     }
 
-    var rect = container.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
-      startAnimation();
-      return;
-    }
-
     var chatObserver = new IntersectionObserver(
       function (entries) {
         if (entries[0] && entries[0].isIntersecting) {
@@ -490,8 +484,15 @@
     document.addEventListener('click', function (e) {
       var trigger = e.target && e.target.closest ? e.target.closest('[data-open-lead-modal]') : null;
       if (trigger) {
+        var sourceLabel = trigger.dataset.ctaLabel || trigger.textContent.trim();
+        var directUrl = buildWhatsAppUrl('', '', '');
+        pushEvent('whatsapp_direct_click', { cta_source: sourceLabel || 'page_cta' });
+        if (trigger.tagName && trigger.tagName.toLowerCase() === 'a') {
+          trigger.setAttribute('href', directUrl);
+          return;
+        }
         e.preventDefault();
-        openModal(trigger.dataset.ctaLabel || trigger.textContent.trim());
+        window.open(directUrl, '_blank', 'noopener,noreferrer');
         return;
       }
 

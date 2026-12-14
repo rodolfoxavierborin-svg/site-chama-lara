@@ -1610,17 +1610,21 @@ select:focus-visible {
 
 @media (max-width: 899px) {
   .hero-section {
-    padding: 20px 0 40px;
+    padding: 16px 0 40px;
   }
 
   .hero-grid {
-    gap: 24px;
+    gap: 32px;
   }
 
   .hero-grid > :first-child {
+    min-height: calc(100vh - 77px);
+    min-height: calc(100svh - 77px);
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: flex-start;
+    padding-bottom: 16px;
   }
 
   .hero-grid > :first-child .hero-cta-group {
@@ -1628,7 +1632,7 @@ select:focus-visible {
   }
 
   .hero-grid > #mockup-container {
-    padding-top: 4px;
+    padding-top: 8px;
   }
 }
 
@@ -2607,11 +2611,11 @@ body {
   }
 
   .hero-section {
-    padding: 20px 0 36px;
+    padding: 16px 0 36px;
   }
 
   .hero-grid {
-    gap: 24px;
+    gap: 32px;
   }
 
   .eyebrow-pill {
