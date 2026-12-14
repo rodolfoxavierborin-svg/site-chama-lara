@@ -1609,21 +1609,17 @@ select:focus-visible {
 
 @media (max-width: 899px) {
   .hero-section {
-    padding: 20px 0 48px;
+    padding: 20px 0 40px;
   }
 
   .hero-grid {
-    gap: 0;
+    gap: 24px;
   }
 
   .hero-grid > :first-child {
-    min-height: calc(100vh - 80px);
-    min-height: calc(100svh - 80px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: flex-start;
-    padding-bottom: 20px;
   }
 
   .hero-grid > :first-child .hero-cta-group {
@@ -1631,7 +1627,7 @@ select:focus-visible {
   }
 
   .hero-grid > #mockup-container {
-    padding-top: 28px;
+    padding-top: 4px;
   }
 }
 

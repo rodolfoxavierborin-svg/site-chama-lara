@@ -304,11 +304,11 @@
     var lines = [];
     if (name && clinic) {
       var volumeSentence = leadVolume
-        ? ' Recebemos ' + leadVolume + ' no WhatsApp e quero entender como funciona para ' + targetLabel + '.'
-        : ' Quero entender como funciona para ' + targetLabel + '.';
+        ? ' Recebemos ' + leadVolume + ' no WhatsApp e quero testar a Lara ao vivo para ' + targetLabel + '.'
+        : ' Quero testar a Lara ao vivo para ' + targetLabel + '.';
       lines.push('Oi Lara! Sou ' + name + ', da ' + clinic + '.' + volumeSentence);
     } else {
-      lines.push('Oi Lara! Quero entender como funciona para ' + targetLabel + '.');
+      lines.push('Oi Lara! Quero testar a Lara ao vivo para ' + targetLabel + '.');
     }
 
     if (attribution.gclid) {
@@ -541,20 +541,20 @@
         var email = emailInput ? emailInput.value.trim() : '';
         var adsStatus = adsSelect ? adsSelect.value : '';
         var leadVolume = volumeSelect ? volumeSelect.value : '';
-        var goal = goalSelect ? goalSelect.value : 'plano_e_orcamento_1_para_1';
+        var goal = goalSelect ? goalSelect.value : 'testar_lara_ao_vivo';
 
         if (!name || name.length < 2) {
           if (errorBox) {
-            errorBox.textContent = 'Preencha seu nome para receber seu plano no WhatsApp.';
+            errorBox.textContent = 'Preencha seu nome para iniciar o teste no WhatsApp.';
             errorBox.classList.add('is-visible');
           }
           if (nameInput) nameInput.focus();
           return;
         }
 
-        if (!normalizedPhone) {
+        if (phone && !normalizedPhone) {
           if (errorBox) {
-            errorBox.textContent = 'Informe um WhatsApp válido com DDD (ex.: (11) 99999-9999).';
+            errorBox.textContent = 'Se informar o WhatsApp, use DDD válido (ex.: (11) 99999-9999) ou deixe em branco.';
             errorBox.classList.add('is-visible');
           }
           if (phoneInput) phoneInput.focus();
@@ -582,8 +582,8 @@
           page_variant: variant,
           name: name,
           clinic: clinic,
-          phone: normalizedPhone,
-          phone_raw: phone,
+          phone: normalizedPhone || null,
+          phone_raw: phone || null,
           email: email || null,
           ads: adsStatus || 'nao_informado',
           volume: leadVolume || 'nao_informado',
