@@ -372,8 +372,9 @@ select:focus-visible {
 }
 
 .hero-cta-group .btn-lg {
-  padding: 14px 24px;
-  font-size: 0.97rem;
+  padding: 18px 34px;
+  font-size: 1.08rem;
+  min-height: 58px;
 }
 
 .hero-trust-row {
@@ -2331,6 +2332,10 @@ select:focus-visible {
   color: #FFFFFF;
 }
 
+.demo-video-showcase:first-child {
+  margin-top: 0;
+}
+
 .demo-video-player {
   width: 100%;
 }
@@ -2633,7 +2638,15 @@ body {
     margin-bottom: 18px;
   }
 
-  .hero-cta-group .btn-lg,
+  .hero-cta-group .btn-lg {
+    width: 100%;
+    min-height: 56px;
+    padding: 15px 20px;
+    font-size: 1rem;
+    justify-content: center;
+    text-align: center;
+  }
+
   .demo-video-cta-wrap .btn,
   .final-cta-actions .btn-lg,
   .pricing-actions .btn-lg {
